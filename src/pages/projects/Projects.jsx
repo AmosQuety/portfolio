@@ -16,7 +16,7 @@ import hostelEaseImg from "../../assets/projects/hostelease.png";
 import pyCodeCommenterImg from "../../assets/projects/pycodecommenter.png";
 import pharmaSearchImg from "../../assets/projects/pharmasearch.png";
 import serieDownloaderImg from "../../assets/projects/seriedownloader.png";
-import authHubImg from "../../assets/projects/authhub.png";
+import authHubImg from "../../assets/projects/authub.png";
 
 function Projects() {
   const projects = [
