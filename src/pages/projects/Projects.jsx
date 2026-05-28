@@ -1,6 +1,6 @@
 // sections/Projects.js
 
-import { FaLanguage, FaMobileAlt, FaWhatsapp, FaBrain, FaCapsules, FaTv } from "react-icons/fa"; // Added FaBrain
+import { FaLanguage, FaMobileAlt, FaWhatsapp, FaBrain, FaCapsules, FaTv, FaUserShield } from "react-icons/fa"; // Added FaBrain
 import { SiPypi } from "react-icons/si";
 import { BsBuilding } from "react-icons/bs";
 import { motion } from "framer-motion";
@@ -28,6 +28,14 @@ function Projects() {
       technologies: ["React", "GraphQL", "Python", "FastAPI", "Gemini API", "DeepFace", "Supabase"],
       githubLink: "https://github.com/AmosQuety/Super-AI-App",
       liveLink: "http://prism-vision.vercel.app",
+    },
+    {
+      title: "AuthHub",
+      icon: FaUserShield,
+      description: "Developer-first identity platform for OAuth 2.0 and OpenID Connect with multi-tenant support, JWT sessions, MFA, and a self-service developer portal for secure authentication infrastructure.",
+      technologies: ["TypeScript", "React", "Vite", "Tailwind CSS", "Node.js", "PostgreSQL", "Redis"],
+      githubLink: "https://github.com/AmosQuety/AuthHub",
+      liveLink: "https://auth-hubb.vercel.app",
     },
     {
       title: "PharmaSearch",

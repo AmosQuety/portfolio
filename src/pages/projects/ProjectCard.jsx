@@ -98,6 +98,11 @@ function ProjectCard({ project }) {
               backend: 'FastAPI/Node',
               data: 'Supabase/Vector',
               scores: { speed: 92, security: 98, cost: 85 }
+            } : project.title.trim().toLowerCase() === "authhub" ? {
+              client: 'Developer Portal',
+              backend: 'Node/Express',
+              data: 'Postgres/Redis',
+              scores: { speed: 89, security: 99, cost: 87 }
             } : project.title.trim().toLowerCase() === "refugelink" ? {
               backend: 'Node/Express',
               data: 'PostgreSQL',
