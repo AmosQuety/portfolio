@@ -18,11 +18,13 @@ EXPERIENCE:
 
 SELECTED PROJECTS:
 - **Xemora** (aka Prism AI) — biometric SaaS with computer vision and RAG capabilities
+- **AuthHub** —  a secure, developer-first identity platform providing multi-tenant OAuth 2.0 and OpenID Connect infrastructure with JWT sessions, MFA, and a self-service management portal.
+- **PyCodeCommenter** — Python AST-based docstring generator published on PyPI
 - **RefugeLink** — WhatsApp AI chatbot for refugee assistance
 - **RentalTrack** — offline-first React Native property management app
 - **PharmaSearch** — B2B pharmaceutical availability and verification platform
 - **HostelEase** — web hostel booking and management system
-- **PyCodeCommenter** — Python AST-based docstring generator published on PyPI
+
 `;
 
 const PROFILE_VERIFICATION_POLICY = `
