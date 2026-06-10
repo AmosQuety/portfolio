@@ -4,6 +4,7 @@ import ExperienceSection from "./ExperienceSection";
 import Skills from "./Skills";
 import Education from "./Education";
 import Projects from "./projects/Projects";
+import Articles from "./Articles";
 import Coder from "./Coder";
 import Header from "../components/Header";
 import GeminiConcierge from "../components/GeminiConcierge";
@@ -40,6 +41,7 @@ const sections = [
   { id: "experience", navText: "EXPERIENCE", Component: ExperienceSection, wrapperClassName: "mt-20 md:mt-32" },
   { id: "skills", navText: "SKILLS", Component: Skills, wrapperClassName: "mt-20 md:mt-32" },
   { id: "projects", navText: "PROJECTS", Component: Projects, wrapperClassName: "mt-20 md:mt-32 py-20" },
+  { id: "articles", navText: "ARTICLES", Component: Articles, wrapperClassName: "mt-20 md:mt-32" },
 ];
 
 const navItems = sections.map((section) => ({
