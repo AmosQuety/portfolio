@@ -1,17 +1,18 @@
 # Progress
 
-Last updated: 2026-12-20 22:10
+Last updated: 2026-12-20 22:25
 
 ## Now
-Portfolio upgrade, step 1 of 4 is built in code on branch `feat/hero-light-mode` (not committed yet). Option A "Monograph" is the hero: name as headline over a live rerouting-network canvas, then Xemora, AuthHub and PyCodeCommenter slides. Light mode = Option A; dark mode = the same layout in dark tokens. A sun/moon toggle in the header switches the whole site; first visit follows the device setting, the choice is saved.
+Portfolio upgrade, step 1 of 4 is built in code and pushed on branch `feat/hero-light-mode` (no PR yet: Amos wants the whole upgrade finished first). Option A "Monograph" is the hero: name as headline over a live rerouting-network canvas, then Xemora, AuthHub and PyCodeCommenter slides. Light mode = Option A; dark mode = the same layout in dark tokens. A sun/moon toggle in the header switches the whole site; first visit follows the device setting, the choice is saved.
 
 ## Next
-1. Amos reviews it locally (`npm run dev`) in both themes, then decides whether to commit and open a PR (needs a git identity first, see blockers).
+1. Amos reviews it locally (`npm run dev`) in both themes. Open the PR only when the full upgrade is done.
 2. Visual-system step: restyle the other sections in Option A's language (Hanken Grotesk, ink + one yellow signal). Today they only have light/dark colours mapped mechanically and keep their old cyan/pink/purple accents.
 3. Decide whether the Xemora video goes behind a "Watch demo" button.
 4. Later: projects second in the page order; About and Education merged or shortened; code-split the 205 KB (gzip) JS bundle, which is over the 150 KB budget (it was before this change too).
 
 ## Done recently
+- 2026-12-20: Pushed `feat/hero-light-mode` (50912dc lockfile, d0ee08f theme toggle, 6abfd27 hero, c1a0fc7 section colours).
 - 2026-12-20: Hero built in React (`src/components/hero/`), project facts moved to `src/data/projects.js` (shared by hero and grid), theme tokens in `src/index.css` + `tailwind.config.js`, theme state in `PortfolioContext`, no-flash theme script in `index.html`, ~700 colour classes across 27 files mapped to theme tokens (System Console left dark on purpose). Checked in a browser: desktop + phone, both themes, reduced motion, keyboard arrows, canvas pauses off screen.
 - 2026-12-20: Amos picked Option A and asked for a light/dark switch across the whole site.
 - 2026-12-20: Three hero look options + shared network scene (pauses off screen, reroutes around dropped links) on the canvas.
@@ -26,8 +27,7 @@ Portfolio upgrade, step 1 of 4 is built in code on branch `feat/hero-light-mode`
 
 ## Open questions / blockers
 - Is the intro line ("Software engineer in Uganda. I build software that keeps working on slow networks, cheap phones and bad days.") right for Amos?
-- Git has no user.name/user.email, so nothing (not even PROGRESS.md) can be committed until Amos sets them.
-- `npm ci` failed because package-lock.json was out of sync with package.json; `npm install` rewrote package-lock.json. Keep that change in its own commit.
+- `npm ci` failed because package-lock.json was out of sync with package.json; `npm install` rewrote package-lock.json. Committed on its own (50912dc).
 - `src/pages/Coder.jsx` is no longer used (the old intro window). Delete or keep for later?
 - Prism AI and Xemora are the same project (Xemora uses the Prism screenshot and the prism-vision link). The old `prism AI demo.mp4` may be unused.
 
