@@ -1,0 +1,36 @@
+# Progress
+
+Last updated: 2026-12-20 22:10
+
+## Now
+Portfolio upgrade, step 1 of 4 is built in code on branch `feat/hero-light-mode` (not committed yet). Option A "Monograph" is the hero: name as headline over a live rerouting-network canvas, then Xemora, AuthHub and PyCodeCommenter slides. Light mode = Option A; dark mode = the same layout in dark tokens. A sun/moon toggle in the header switches the whole site; first visit follows the device setting, the choice is saved.
+
+## Next
+1. Amos reviews it locally (`npm run dev`) in both themes, then decides whether to commit and open a PR (needs a git identity first, see blockers).
+2. Visual-system step: restyle the other sections in Option A's language (Hanken Grotesk, ink + one yellow signal). Today they only have light/dark colours mapped mechanically and keep their old cyan/pink/purple accents.
+3. Decide whether the Xemora video goes behind a "Watch demo" button.
+4. Later: projects second in the page order; About and Education merged or shortened; code-split the 205 KB (gzip) JS bundle, which is over the 150 KB budget (it was before this change too).
+
+## Done recently
+- 2026-12-20: Hero built in React (`src/components/hero/`), project facts moved to `src/data/projects.js` (shared by hero and grid), theme tokens in `src/index.css` + `tailwind.config.js`, theme state in `PortfolioContext`, no-flash theme script in `index.html`, ~700 colour classes across 27 files mapped to theme tokens (System Console left dark on purpose). Checked in a browser: desktop + phone, both themes, reduced motion, keyboard arrows, canvas pauses off screen.
+- 2026-12-20: Amos picked Option A and asked for a light/dark switch across the whole site.
+- 2026-12-20: Three hero look options + shared network scene (pauses off screen, reroutes around dropped links) on the canvas.
+- 2026-12-20: Reviewed designer's AI Studio delivery: good ideas (reroute mesh, lens copy, calm mode, demo drawer) but invented URLs/stacks, lost links, public brief PDF, non-sending contact form, dropped features.
+- 2026-12-20: Designer brief written (doc + asset zip) for handoff before building.
+- 2026-12-20: Slide 4 is now PyCodeCommenter (replaced RefugeLink, Amos's call).
+- 2026-12-20: Hero v2: live canvas terrain replaces the video (Amos found the recording not premium enough).
+- 2026-12-20: Hero slideshow prototype: intro slide plus Xemora (video), AuthHub and RefugeLink, with arrows, dots, a pause button and keyboard arrows.
+- 2026-06-15: Fixed the project rendering bug (7d53af4)
+- 2026-06-10: Added an article to the site (9e5d626)
+- 2026-06-09: Updated the projects for the AI assitant to get acceess (35d1ac9)
+
+## Open questions / blockers
+- Is the intro line ("Software engineer in Uganda. I build software that keeps working on slow networks, cheap phones and bad days.") right for Amos?
+- Git has no user.name/user.email, so nothing (not even PROGRESS.md) can be committed until Amos sets them.
+- `npm ci` failed because package-lock.json was out of sync with package.json; `npm install` rewrote package-lock.json. Keep that change in its own commit.
+- `src/pages/Coder.jsx` is no longer used (the old intro window). Delete or keep for later?
+- Prism AI and Xemora are the same project (Xemora uses the Prism screenshot and the prism-vision link). The old `prism AI demo.mp4` may be unused.
+
+## Context to remember
+- Branch: `main`. `.antigravity/rules.md`: never delete the Luganda and Runyankore localizations.
+- Inspiration: Tesla homepage, a full-screen video carousel with headline, two buttons, arrows, dots and a pause button.
