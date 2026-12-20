@@ -31,16 +31,16 @@ const ManifestoCard = ({ title, icon: Icon, children, delay = 0 }) => (
 
 export const ManifestoSection = () => {
   return (
-    <section id="manifesto" className="py-24 bg-slate-950 relative overflow-hidden">
+    <section id="manifesto" className="py-24 bg-paper relative overflow-hidden">
       {/* Decorative background element */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2" />
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold text-amber-500 mb-6 uppercase tracking-[0.2em] font-['Geist']">
+          <h2 className="text-4xl md:text-5xl font-bold text-amber-800 dark:text-amber-500 mb-6 uppercase tracking-[0.2em] font-['Geist']">
             The Manifesto
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+          <p className="text-muted max-w-2xl mx-auto text-lg">
             Engineering for the next billion users requires more than just pixels—it requires a philosophy of constraints.
           </p>
         </div>
@@ -74,7 +74,7 @@ export const ManifestoSection = () => {
           <p className="text-2xl md:text-3xl text-amber-200 font-serif italic">
             "We don't just innovate because we can; we innovate because it matters."
           </p>
-          <div className="mt-4 text-amber-500 font-bold tracking-widest uppercase text-sm">
+          <div className="mt-4 text-amber-800 dark:text-amber-500 font-bold tracking-widest uppercase text-sm">
             — Nabasa Amos
           </div>
         </motion.div>

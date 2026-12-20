@@ -89,27 +89,27 @@ const PrismIdentityLab = ({ onClose }) => {
       animate={{ opacity: 1 }} 
       exit={{ opacity: 0 }}
       // Use fixed inset-0 and a massive Z-index to override everything
-      className="fixed inset-0 z-[9999] flex text-white items-center justify-center p-4 bg-slate-950/98 backdrop-blur-3xl overflow-y-auto"
+      className="fixed inset-0 z-[9999] flex text-ink items-center justify-center p-4 bg-paper/95 backdrop-blur-3xl overflow-y-auto"
     >
       <motion.div 
         initial={{ scale: 0.95, y: 20 }} 
         animate={{ scale: 1, y: 0 }}
-        className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col my-auto max-h-[95vh]"
+        className="bg-paper border border-line w-full max-w-2xl rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col my-auto max-h-[95vh]"
       >
         {/* Header */}
-        <div className="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+        <div className="p-6 border-b border-line flex justify-between items-center bg-paper/50">
           <div className="flex items-center gap-3">
-            <div className="bg-cyan-500/10 p-2 rounded-xl text-cyan-400">
+            <div className="bg-cyan-500/10 p-2 rounded-xl text-cyan-700 dark:text-cyan-400">
               <FaUserShield className="text-xl" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white tracking-tight">Prism AI: Identity Lab</h3>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Liveness & Biometric Verification</p>
+              <h3 className="text-lg font-bold text-ink tracking-tight">Prism AI: Identity Lab</h3>
+              <p className="text-[10px] text-muted uppercase tracking-widest font-bold">Liveness & Biometric Verification</p>
             </div>
           </div>
           <button 
             onClick={onClose} 
-            className="text-slate-500 hover:text-white transition-colors p-2"
+            className="text-muted hover:text-ink transition-colors p-2"
             aria-label="Close modal"
           >
             <FaTimes size={24} />
@@ -119,20 +119,20 @@ const PrismIdentityLab = ({ onClose }) => {
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
           {!preview ? (
-            <label className="group border-2 border-dashed border-slate-800 rounded-3xl p-16 flex flex-col items-center justify-center gap-4 cursor-pointer hover:border-cyan-500/30 hover:bg-slate-800/20 transition-all">
+            <label className="group border-2 border-dashed border-line rounded-3xl p-16 flex flex-col items-center justify-center gap-4 cursor-pointer hover:border-cyan-500/30 hover:bg-surface/20 transition-all">
               <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
-              <div className="bg-slate-800 p-5 rounded-full text-slate-500 group-hover:text-cyan-400 transition-colors">
+              <div className="bg-surface p-5 rounded-full text-muted group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
                 <FaUpload size={32} />
               </div>
               <div className="text-center">
-                <p className="text-slate-300 font-medium">Upload Image for Identity Check</p>
-                <p className="text-[10px] text-slate-600 mt-2 uppercase tracking-tighter">Encrypted & Processed via Gemini 3 Flash</p>
+                <p className="text-ink font-medium">Upload Image for Identity Check</p>
+                <p className="text-[10px] text-muted mt-2 uppercase tracking-tighter">Encrypted & Processed via Gemini 3 Flash</p>
               </div>
             </label>
           ) : (
             <div className="space-y-6">
               {/* Preview with "Scanning" Overlay */}
-              <div className="relative rounded-2xl overflow-hidden border border-slate-800 aspect-square max-w-xs mx-auto bg-black shadow-2xl">
+              <div className="relative rounded-2xl overflow-hidden border border-line aspect-square max-w-xs mx-auto bg-black shadow-2xl">
                 <img src={preview} alt="Selfie preview" className="w-full h-full object-cover opacity-80" />
                 {isLoading && (
                   <motion.div 
@@ -167,12 +167,12 @@ const PrismIdentityLab = ({ onClose }) => {
                     </svg>
                     
                     {/* Floating Metrics */}
-                    <div className="absolute top-4 left-4 font-mono text-[8px] text-cyan-400 space-y-1 bg-black/40 p-1 rounded">
+                    <div className="absolute top-4 left-4 font-mono text-[8px] text-cyan-700 dark:text-cyan-400 space-y-1 bg-black/40 p-1 rounded">
                       <div>REC_092: ACTIVE</div>
                       <div>FPS: 60.0</div>
                     </div>
                     
-                    <div className="absolute bottom-4 right-4 font-mono text-[8px] text-cyan-400 bg-black/40 p-1 rounded text-right">
+                    <div className="absolute bottom-4 right-4 font-mono text-[8px] text-cyan-700 dark:text-cyan-400 bg-black/40 p-1 rounded text-right">
                       <div>CONF: {analysis.liveness_score}</div>
                       <div>LATENCY: 420ms</div>
                     </div>
@@ -183,7 +183,7 @@ const PrismIdentityLab = ({ onClose }) => {
               {!analysis && (
                 <button 
                   onClick={runBiometricCheck} disabled={isLoading}
-                  className="w-full bg-cyan-500 hover:bg-cyan-600 disabled:bg-slate-800 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all shadow-lg shadow-cyan-500/10"
+                  className="w-full bg-cyan-500 hover:bg-cyan-600 disabled:bg-surface text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all shadow-lg shadow-cyan-500/10"
                 >
                   {isLoading ? "Authenticating Persona..." : <><FaLock /> Start Secure Verification</>}
                 </button>
@@ -198,37 +198,37 @@ const PrismIdentityLab = ({ onClose }) => {
                       animate={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 200, damping: 12 }}
                       className={`p-4 rounded-full border-4 ${
-                        analysis.status === 'Verified' ? 'bg-green-500/10 border-green-500/30 text-green-400' : 'bg-red-500/10 border-red-500/30 text-red-400'
+                        analysis.status === 'Verified' ? 'bg-green-500/10 border-green-500/30 text-green-700 dark:text-green-400' : 'bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-400'
                       }`}
                     >
                       {analysis.status === 'Verified' ? <FaLock className="text-3xl" /> : <FaTimes className="text-3xl" />}
                     </motion.div>
                     
                     <span className={`px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${
-                      analysis.status === 'Verified' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'
+                      analysis.status === 'Verified' ? 'bg-green-500/10 text-green-700 dark:text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/20'
                     }`}>
                       {activeLens === 'recruiter' && analysis.status === 'Verified' ? 'Identity Secured: Professional Access' : `System Status: ${analysis.status} (${analysis.liveness_score} Liveness)`}
                     </span>
                   </div>
 
                   {/* Multi-lingual Security Reports */}
-                  <div className="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-5 space-y-4">
-                    <div className="flex items-center gap-2 text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-2">
+                  <div className="bg-surface/40 border border-line/50 rounded-2xl p-5 space-y-4">
+                    <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-2">
                       <FaLanguage /> Access Control Summary
                     </div>
                     
                     <div className="space-y-3">
                       <div className="border-l-2 border-cyan-500 pl-3">
-                        <p className="text-[10px] text-slate-500 uppercase">English</p>
-                        <p className="text-sm text-slate-200">{analysis.security_report_en}</p>
+                        <p className="text-[10px] text-muted uppercase">English</p>
+                        <p className="text-sm text-ink">{analysis.security_report_en}</p>
                       </div>
-                      <div className="border-l-2 border-slate-600 pl-3">
-                        <p className="text-[10px] text-slate-500 uppercase">Luganda</p>
-                        <p className="text-sm text-slate-400 italic">{analysis.security_report_lug}</p>
+                      <div className="border-l-2 border-line pl-3">
+                        <p className="text-[10px] text-muted uppercase">Luganda</p>
+                        <p className="text-sm text-muted italic">{analysis.security_report_lug}</p>
                       </div>
-                      <div className="border-l-2 border-slate-600 pl-3">
-                        <p className="text-[10px] text-slate-500 uppercase">Runyankore</p>
-                        <p className="text-sm text-slate-400 italic">{analysis.security_report_run}</p>
+                      <div className="border-l-2 border-line pl-3">
+                        <p className="text-[10px] text-muted uppercase">Runyankore</p>
+                        <p className="text-sm text-muted italic">{analysis.security_report_run}</p>
                       </div>
                     </div>
                   </div>
@@ -237,7 +237,7 @@ const PrismIdentityLab = ({ onClose }) => {
                   <div className="pt-2">
                     <button 
                       onClick={() => setShowLogic(!showLogic)}
-                      className="flex items-center gap-2 text-xs text-slate-500 hover:text-cyan-400 transition-colors mx-auto"
+                      className="flex items-center gap-2 text-xs text-muted hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors mx-auto"
                     >
                       <FaMicrochip /> {showLogic ? "Hide Logic" : "View Engineering Trade-offs"}
                     </button>
@@ -248,7 +248,7 @@ const PrismIdentityLab = ({ onClose }) => {
                           initial={{ height: 0, opacity: 0 }} 
                           animate={{ height: 'auto', opacity: 1 }} 
                           exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden bg-black/50 p-4 mt-3 rounded-xl border border-slate-800 text-[11px] font-mono text-cyan-600/80 leading-relaxed"
+                          className="overflow-hidden bg-black/50 p-4 mt-3 rounded-xl border border-line text-[11px] font-mono text-cyan-600/80 leading-relaxed"
                         >
                           {analysis.technical_reasoning}
                         </motion.div>
@@ -262,7 +262,7 @@ const PrismIdentityLab = ({ onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-900 border-t border-slate-800 flex justify-between items-center text-[9px] text-slate-600">
+        <div className="p-4 bg-paper border-t border-line flex justify-between items-center text-[9px] text-muted">
           <div className="flex gap-4">
             <span>Prism-Node v4.2</span>
             <span>Gemini-Vision-Agent Active</span>

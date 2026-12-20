@@ -65,13 +65,13 @@ const Skills = () => {
   };
 
   return (
-    <section className="relative w-full bg-gradient-to-b from-[#0d1224] via-black to-purple-900 py-16 overflow-x-hidden">
+    <section className="relative w-full bg-gradient-to-b from-paper via-paper to-purple-100 dark:via-black dark:to-purple-900 py-16 overflow-x-hidden">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {" "}
         {/* Responsive container padding */}
         <div className="flex flex-col items-center">
           <div className="h-[3px] w-2/3 max-w-md bg-gradient-to-r from-transparent via-purple-600 to-transparent mb-6" />
-          <h2 className="text-purple-500 text-center text-3xl md:text-4xl font-bold mb-10 py-2 px-4 rounded-md bg-opacity-50 uppercase tracking-widest font-['Geist']">
+          <h2 className="text-purple-700 dark:text-purple-500 text-center text-3xl md:text-4xl font-bold mb-10 py-2 px-4 rounded-md bg-opacity-50 uppercase tracking-widest font-['Geist']">
             Skills
           </h2>
 
@@ -111,8 +111,8 @@ const Skills = () => {
                   key={`${skill.name}-${index}`} // More unique key for duplicated items
                   className={`flex-shrink-0 
                              ${activeLens === 'engineer' ? 'w-[180px] h-[220px]' : 'w-[120px] h-[150px] sm:w-[140px] sm:h-[170px] md:w-[150px] md:h-[180px] lg:w-[160px] lg:h-[190px]'} 
-                             rounded-xl p-3 sm:p-4 border border-purple-700 
-                             shadow-lg bg-gradient-to-br from-[#1f1f2e] to-[#2e2e44] 
+                             rounded-xl p-3 sm:p-4 border border-purple-200 dark:border-purple-700 
+                             shadow-lg bg-gradient-to-br from-paper to-surface dark:from-[#1f1f2e] dark:to-[#2e2e44] 
                              flex flex-col items-center justify-center
                              transition-all duration-300 ease-in-out
                              hover:shadow-2xl hover:shadow-purple-500/60 hover:-translate-y-1 sm:hover:-translate-y-2 hover:border-purple-500`}
@@ -129,7 +129,7 @@ const Skills = () => {
                                " // Responsive image sizes
                   />
                   <p
-                    className="text-white text-center font-semibold
+                    className="text-ink text-center font-semibold
                                 text-xs                /* Base text size */
                                 sm:text-sm             /* Small screens and up */
                                 "
@@ -137,7 +137,7 @@ const Skills = () => {
                     {skill.name}
                   </p>
                   {activeLens === 'engineer' && (
-                    <p className="text-[10px] text-purple-300 text-center mt-2 leading-tight opacity-90 italic">
+                    <p className="text-[10px] text-purple-700 dark:text-purple-300 text-center mt-2 leading-tight opacity-90 italic">
                       {skill.useCase}
                     </p>
                   )}

@@ -118,33 +118,33 @@ const PyCodeCommenterSandbox = ({ onClose }) => {
   const modalContent = (
     <motion.div 
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[10000] flex text-white items-center justify-center p-2 sm:p-4 bg-slate-950/90 backdrop-blur-md"
+      className="fixed inset-0 z-[10000] flex text-ink items-center justify-center p-2 sm:p-4 bg-paper/90 backdrop-blur-md"
     >
       <motion.div 
         initial={{ scale: 0.95, y: 20 }} animate={{ scale: 1, y: 0 }}
-        className="bg-[#0b0e14] border border-slate-800/60 w-full max-w-4xl rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col max-h-[95vh] sm:max-h-[90vh]"
+        className="bg-[#0b0e14] border border-line/60 w-full max-w-4xl rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col max-h-[95vh] sm:max-h-[90vh]"
       >
         {/* Modern Header */}
-        <div className="bg-[#12161d] p-4 sm:px-6 border-b border-white/5 flex justify-between items-center bg-gradient-to-r from-slate-900/50 to-transparent">
+        <div className="bg-[#12161d] p-4 sm:px-6 border-b border-line flex justify-between items-center bg-gradient-to-r from-paper/50 to-transparent">
           <div className="flex items-center gap-4">
              <div className="flex gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
               <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
               <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
             </div>
-            <div className="h-4 w-[1px] bg-white/10 mx-1 hidden sm:block" />
+            <div className="h-4 w-[1px] bg-ink/10 mx-1 hidden sm:block" />
             <div className="flex items-center gap-2">
-              <FaShieldAlt className="text-cyan-400 text-xs" />
-              <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-slate-400">PYCODECOMMENTER_V2.0</span>
+              <FaShieldAlt className="text-cyan-700 dark:text-cyan-400 text-xs" />
+              <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-muted">PYCODECOMMENTER_V2.0</span>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all group">
-            <FaTimes size={14} className="text-slate-500 group-hover:text-white" />
+          <button onClick={onClose} className="w-8 h-8 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center transition-all group">
+            <FaTimes size={14} className="text-muted group-hover:text-ink" />
           </button>
         </div>
 
         {/* Action Tabs */}
-        <div className="flex bg-[#0d1117] border-b border-white/5 px-4 gap-2 overflow-x-auto scrollbar-hide">
+        <div className="flex bg-[#0d1117] border-b border-line px-4 gap-2 overflow-x-auto scrollbar-hide">
           {[
             { id: 'generate', label: 'Generation', icon: FaPlay },
             { id: 'validate', label: 'Validation', icon: FaCheckCircle },
@@ -154,7 +154,7 @@ const PyCodeCommenterSandbox = ({ onClose }) => {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-3 text-[10px] font-bold uppercase tracking-widest transition-all relative whitespace-nowrap ${
-                activeTab === tab.id ? 'text-cyan-400' : 'text-slate-500 hover:text-slate-300'
+                activeTab === tab.id ? 'text-cyan-700 dark:text-cyan-400' : 'text-muted hover:text-ink'
               }`}
             >
               <tab.icon size={10} />
@@ -169,10 +169,10 @@ const PyCodeCommenterSandbox = ({ onClose }) => {
         {/* Content Area */}
         <div className="flex-1 overflow-hidden flex flex-col lg:flex-row">
           {/* Source Input */}
-          <div className="flex-1 flex flex-col p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/5">
+          <div className="flex-1 flex flex-col p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-line">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.2em] flex items-center gap-2">
-                <FaCode className="text-cyan-400" /> Python 3.8+ Source
+              <label className="text-[9px] font-black text-muted uppercase tracking-[0.2em] flex items-center gap-2">
+                <FaCode className="text-cyan-700 dark:text-cyan-400" /> Python 3.8+ Source
               </label>
               <button 
                 onClick={runAnalysis}
@@ -182,49 +182,49 @@ const PyCodeCommenterSandbox = ({ onClose }) => {
                 {isProcessing ? 'Processing...' : <><FaPlay size={8} /> Run Analysis</>}
               </button>
             </div>
-            <div className="flex-1 relative group bg-black/40 rounded-xl border border-white/5 p-1">
+            <div className="flex-1 relative group bg-black/40 rounded-xl border border-line p-1">
               <textarea
                 value={inputCode}
                 onChange={(e) => setInputCode(e.target.value)}
-                className="w-full h-full bg-transparent text-slate-200 font-mono text-xs sm:text-sm p-4 outline-none resize-none"
+                className="w-full h-full bg-transparent text-ink font-mono text-xs sm:text-sm p-4 outline-none resize-none"
                 placeholder="def my_function(arg1: int, arg2: str) -> bool: ..."
                 spellCheck="false"
               />
-              <div className="absolute top-4 right-4 text-[8px] font-bold text-slate-700 pointer-events-none">CODE_INPUT_MDL</div>
+              <div className="absolute top-4 right-4 text-[8px] font-bold text-muted pointer-events-none">CODE_INPUT_MDL</div>
             </div>
           </div>
 
           {/* Results Area */}
-          <div className="flex-1 flex flex-col p-4 sm:p-6 bg-slate-900/20">
+          <div className="flex-1 flex flex-col p-4 sm:p-6 bg-paper/20">
             <div className="flex items-center justify-between mb-4">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.2em]">
+              <label className="text-[9px] font-black text-muted uppercase tracking-[0.2em]">
                 {activeTab === 'generate' ? 'Docstring Output' : activeTab === 'validate' ? 'Validation Report' : 'Coverage Metrics'}
               </label>
               {activeTab === 'generate' && output && (
                 <button 
                   onClick={copyToClipboard}
-                  className="text-slate-500 hover:text-cyan-400 transition-colors flex items-center gap-2 text-[10px] font-bold"
+                  className="text-muted hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors flex items-center gap-2 text-[10px] font-bold"
                 >
-                  {copied ? <><FaCheck className="text-green-500" /> Copied</> : <><FaCopy /> Copy</>}
+                  {copied ? <><FaCheck className="text-green-700 dark:text-green-500" /> Copied</> : <><FaCopy /> Copy</>}
                 </button>
               )}
             </div>
             
-            <div className="flex-1 bg-black/60 border border-white/5 rounded-xl p-4 sm:p-6 font-mono text-xs overflow-auto scrollbar-hide max-h-[400px] lg:max-h-none shadow-inner">
+            <div className="flex-1 bg-black/60 border border-line rounded-xl p-4 sm:p-6 font-mono text-xs overflow-auto scrollbar-hide max-h-[400px] lg:max-h-none shadow-inner">
               {isProcessing ? (
                 <div className="space-y-4">
-                  <div className="h-2 w-3/4 bg-slate-800 animate-pulse rounded-full" />
-                  <div className="h-2 w-1/2 bg-slate-800 animate-pulse rounded-full" />
-                  <div className="h-2 w-full bg-slate-800 animate-pulse rounded-full" />
-                  <div className="h-2 w-2/3 bg-slate-800 animate-pulse rounded-full" />
+                  <div className="h-2 w-3/4 bg-surface animate-pulse rounded-full" />
+                  <div className="h-2 w-1/2 bg-surface animate-pulse rounded-full" />
+                  <div className="h-2 w-full bg-surface animate-pulse rounded-full" />
+                  <div className="h-2 w-2/3 bg-surface animate-pulse rounded-full" />
                 </div>
               ) : (
                 <div className="relative h-full">
-                  <pre className={`${activeTab === 'generate' ? 'text-slate-300' : 'text-cyan-400/90'} leading-relaxed whitespace-pre font-mono`}>
+                  <pre className={`${activeTab === 'generate' ? 'text-ink' : 'text-cyan-400/90'} leading-relaxed whitespace-pre font-mono`}>
                     {output || `# Select a mode and click "Run Analysis" to see ${activeTab} insights...`}
                   </pre>
                   {!output && !isProcessing && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-700 space-y-4">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-muted space-y-4">
                       <FaTerminal size={40} className="opacity-10" />
                     </div>
                   )}
@@ -235,12 +235,12 @@ const PyCodeCommenterSandbox = ({ onClose }) => {
         </div>
 
         {/* Console Footer */}
-        <div className="p-3 bg-[#0d1117] border-t border-white/5 flex justify-between items-center px-6">
+        <div className="p-3 bg-[#0d1117] border-t border-line flex justify-between items-center px-6">
           <div className="flex items-center gap-4 text-[9px] font-mono">
-            <span className="text-slate-600">STATE: <span className={isProcessing ? 'text-yellow-500' : 'text-green-500'}>{isProcessing ? 'BUSY' : 'IDLE'}</span></span>
-            <span className="text-slate-600">PARSER: <span className="text-cyan-500">AST_V3</span></span>
+            <span className="text-muted">STATE: <span className={isProcessing ? 'text-yellow-800 dark:text-yellow-500' : 'text-green-700 dark:text-green-500'}>{isProcessing ? 'BUSY' : 'IDLE'}</span></span>
+            <span className="text-muted">PARSER: <span className="text-cyan-700 dark:text-cyan-500">AST_V3</span></span>
           </div>
-          <p className="text-[9px] font-bold text-slate-700 uppercase tracking-tighter sm:tracking-widest">PyPI Distribution: amos-quety-commenter</p>
+          <p className="text-[9px] font-bold text-muted uppercase tracking-tighter sm:tracking-widest">PyPI Distribution: amos-quety-commenter</p>
         </div>
       </motion.div>
     </motion.div>

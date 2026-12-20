@@ -49,16 +49,16 @@ function ProjectCard({ project }) {
       whileHover={isLowDataMode ? {} : { scale: 1.02 }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`${isLowDataMode ? 'bg-slate-800' : 'bg-slate-800/80 backdrop-blur-sm'} p-6 rounded-lg shadow-lg border border-slate-700/50 flex flex-col 
+      className={`${isLowDataMode ? 'bg-surface' : 'bg-surface/80 backdrop-blur-sm'} p-6 rounded-lg shadow-lg border border-line/50 flex flex-col 
                  transition-shadow duration-300 ease-in-out hover:shadow-cyan-500/10 hover:border-cyan-400/30 group/card`}
     >
       {/* --- CARD HEADER --- */}
       <div className="flex justify-between items-start mb-4">
         <div className="flex items-center gap-4">
           <div className="bg-cyan-400/10 p-2.5 rounded-lg">
-            <IconComponent className="text-cyan-400" size={24} />
+            <IconComponent className="text-cyan-700 dark:text-cyan-400" size={24} />
           </div>
-          <h3 className="text-xl font-semibold text-slate-100 group">
+          <h3 className="text-xl font-semibold text-ink group">
             {project.liveLink ? (
               <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
                 {project.title}
@@ -76,7 +76,7 @@ function ProjectCard({ project }) {
       {/* --- VISUAL PREVIEW --- */}
       <div className="mb-6 min-h-[180px] overflow-hidden">
         {(project.video && !isLowDataMode && !videoError) ? (
-          <div className={`w-full rounded-xl bg-gradient-to-br from-slate-700/50 via-slate-800 to-cyan-500/10 border border-white/5 flex items-center justify-center relative overflow-hidden group/visual ${
+          <div className={`w-full rounded-xl bg-gradient-to-br from-plate/50 via-surface to-cyan-500/10 border border-line flex items-center justify-center relative overflow-hidden group/visual ${
             isMobileApp ? 'h-[400px]' : 'aspect-video'
           }`}>
             <video
@@ -110,7 +110,7 @@ function ProjectCard({ project }) {
             } : {})}
           />
         ) : (activeLens === 'recruiter' || videoError || isLowDataMode) ? (
-          <div className={`w-full rounded-xl bg-gradient-to-br from-slate-700/50 via-slate-800 to-cyan-500/10 border border-white/5 flex items-center justify-center relative overflow-hidden group/visual ${
+          <div className={`w-full rounded-xl bg-gradient-to-br from-plate/50 via-surface to-cyan-500/10 border border-line flex items-center justify-center relative overflow-hidden group/visual ${
             isMobileApp ? 'h-[400px]' : 'aspect-video'
           }`}>
             {project.image ? (
@@ -122,8 +122,8 @@ function ProjectCard({ project }) {
             ) : (
               <>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(34,211,238,0.1),transparent)] opacity-0 group-hover/visual:opacity-100 transition-opacity duration-700"></div>
-                <div className={`p-4 rounded-full ${isLowDataMode ? 'bg-slate-700' : 'bg-cyan-400/10'}`}>
-                   <IconComponent className="text-cyan-400 opacity-50" size={48} />
+                <div className={`p-4 rounded-full ${isLowDataMode ? 'bg-plate' : 'bg-cyan-400/10'}`}>
+                   <IconComponent className="text-cyan-700 dark:text-cyan-400 opacity-50" size={48} />
                 </div>
               </>
             )}
@@ -133,24 +133,24 @@ function ProjectCard({ project }) {
       </div>
 
       <div className="mb-4">
-        <p className="text-slate-400 text-sm leading-relaxed">
+        <p className="text-muted text-sm leading-relaxed">
           {project.description}
         </p>
       </div>
 
       {/* --- FOOTER --- */}
       <div className="mt-auto">
-        <div className="mb-4 text-slate-400">
+        <div className="mb-4 text-muted">
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
-              <span key={tech} className="bg-slate-700/60 text-cyan-400 px-3 py-1 rounded-full text-xs font-medium">
+              <span key={tech} className="bg-plate/60 text-cyan-700 dark:text-cyan-400 px-3 py-1 rounded-full text-xs font-medium">
                 {tech}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-4 text-slate-400 relative">
+        <div className="flex items-center justify-end gap-4 text-muted relative">
           
           {/* MOBILE SCAN FEATURE  */}
           {isMobileApp && (
@@ -158,7 +158,7 @@ function ProjectCard({ project }) {
               <button
                 onMouseEnter={() => setShowQR(true)}
                 onMouseLeave={() => setShowQR(false)}
-                className="flex items-center gap-2 text-xs font-bold text-emerald-400 border border-emerald-400/30 px-3 py-1.5 rounded-lg hover:bg-emerald-400 hover:text-slate-900 transition-all shadow-lg"
+                className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-400/30 px-3 py-1.5 rounded-lg hover:bg-emerald-400 hover:text-slate-900 transition-all shadow-lg"
               >
                 <FaMobileAlt /> Scan to Install
               </button>
@@ -183,7 +183,7 @@ function ProjectCard({ project }) {
           {project.title.trim().toLowerCase() === "xemora" && (
             <button
               onClick={() => setShowDemo(true)}
-              className="flex items-center gap-2 text-xs font-bold text-cyan-400 border border-cyan-400/30 px-3 py-1.5 rounded-lg hover:bg-cyan-400 hover:text-slate-900 transition-all shadow-lg z-20"
+              className="flex items-center gap-2 text-xs font-bold text-cyan-700 dark:text-cyan-400 border border-cyan-400/30 px-3 py-1.5 rounded-lg hover:bg-cyan-400 hover:text-slate-900 transition-all shadow-lg z-20"
             >
               <FaUserShield /> Verify Identity (Demo)
             </button>
@@ -192,19 +192,19 @@ function ProjectCard({ project }) {
           {project.title.trim().toLowerCase() === "pycodecommenter" && (
             <button
               onClick={() => setShowSandbox(true)}
-              className="flex items-center gap-2 text-xs font-bold text-green-400 border border-green-400/30 px-3 py-1.5 rounded-lg hover:bg-green-400 hover:text-slate-900 transition-all shadow-lg z-20"
+              className="flex items-center gap-2 text-xs font-bold text-green-700 dark:text-green-400 border border-green-400/30 px-3 py-1.5 rounded-lg hover:bg-green-400 hover:text-slate-900 transition-all shadow-lg z-20"
             >
               <FaCode /> Try Sandbox
             </button>
           )}
           
           {project.githubLink && (
-            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">
+            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
               <FaGithub size={20} />
             </a>
           )}
           {project.liveLink && (
-            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">
+            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
               <FaExternalLinkAlt size={18} />
             </a>
           )}

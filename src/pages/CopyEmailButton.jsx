@@ -17,18 +17,18 @@ const CopyEmailButton = () => {
 
   return (
     <div className="text-center mt-12">
-      <p className="text-slate-400 mb-3">
+      <p className="text-muted mb-3">
         Prefer to use your own email client?
       </p>
       <button
         onClick={handleCopy}
-        className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-slate-800 border border-slate-700
+        className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-surface border border-line
                    text-slate-300 font-semibold transition-all duration-300
                    hover:border-cyan-400/50 hover:text-cyan-300"
       >
         {isCopied ? (
           <>
-            <FaCheck className="text-green-400" />
+            <FaCheck className="text-green-700 dark:text-green-400" />
             <span>Copied to Clipboard!</span>
           </>
         ) : (

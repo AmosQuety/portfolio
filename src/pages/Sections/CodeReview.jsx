@@ -36,22 +36,22 @@ const CodeReview = () => {
   };
 
   return (
-    <section className="py-20 bg-slate-950/50 rounded-3xl border border-slate-800/50 mt-16 overflow-hidden">
+    <section className="py-20 bg-paper/50 rounded-3xl border border-line/50 mt-16 overflow-hidden">
       <div className="max-w-4xl mx-auto px-6">
         <div className="flex items-center gap-4 mb-10">
-          <div className="bg-cyan-500/10 p-3 rounded-2xl text-cyan-400">
+          <div className="bg-cyan-500/10 p-3 rounded-2xl text-cyan-700 dark:text-cyan-400">
             <FaCode size={24} />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-white">Ghost in the Code</h2>
-            <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">Interactive Peer Review: Prism AI Liveness Engine</p>
+            <h2 className="text-2xl font-bold text-ink">Ghost in the Code</h2>
+            <p className="text-xs text-muted uppercase tracking-widest font-bold">Interactive Peer Review: Prism AI Liveness Engine</p>
           </div>
         </div>
 
-        <div className="relative bg-slate-900 rounded-2xl border border-slate-700/50 shadow-2xl overflow-hidden">
+        <div className="relative bg-paper rounded-2xl border border-line/50 shadow-2xl overflow-hidden">
           {/* Header */}
-          <div className="bg-slate-800/50 px-6 py-3 border-b border-slate-700/50 flex items-center justify-between">
-            <span className="text-[10px] font-mono text-slate-400">src/engines/liveness.js</span>
+          <div className="bg-surface/50 px-6 py-3 border-b border-line/50 flex items-center justify-between">
+            <span className="text-[10px] font-mono text-muted">src/engines/liveness.js</span>
             <div className="flex gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
               <div className="w-2.5 h-2.5 rounded-full bg-amber-500/50"></div>
@@ -62,14 +62,14 @@ const CodeReview = () => {
           {/* Code Body */}
           <div className="p-6 font-mono text-sm overflow-x-auto">
             {codeSnippet.map((line) => (
-              <div key={line.line} className="relative group flex gap-6 hover:bg-slate-800/30 transition-colors">
-                <span className="w-6 text-slate-600 text-right select-none">{line.line}</span>
-                <span className="text-slate-300 whitespace-pre">{line.content}</span>
+              <div key={line.line} className="relative group flex gap-6 hover:bg-surface/30 transition-colors">
+                <span className="w-6 text-muted text-right select-none">{line.line}</span>
+                <span className="text-ink whitespace-pre">{line.content}</span>
                 
                 {line.annotation && (
                   <button 
                     onClick={() => setActiveComment(activeComment === line.annotation ? null : line.annotation)}
-                    className="absolute right-0 top-0 h-full px-4 flex items-center gap-2 text-cyan-500/40 hover:text-cyan-400 transition-colors bg-gradient-to-l from-slate-900 via-slate-900 to-transparent"
+                    className="absolute right-0 top-0 h-full px-4 flex items-center gap-2 text-cyan-500/40 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors bg-gradient-to-l from-paper via-paper to-transparent"
                   >
                     <FaCommentAlt size={12} />
                     <span className="text-[10px] uppercase font-bold tracking-tighter">Review</span>
@@ -82,25 +82,25 @@ const CodeReview = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="absolute left-0 right-0 top-full z-10 bg-slate-800 border-y border-slate-700 p-4 space-y-4 shadow-xl"
+                      className="absolute left-0 right-0 top-full z-10 bg-surface border-y border-line p-4 space-y-4 shadow-xl"
                     >
                       <div className="flex gap-3">
-                        <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-700 dark:text-purple-400 shrink-0">
                           <FaRobot />
                         </div>
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold text-slate-500 uppercase">Senior AI Reviewer</p>
-                          <p className="text-slate-300 italic">{comments[line.annotation].reviewer}</p>
+                          <p className="text-[10px] font-bold text-muted uppercase">Senior AI Reviewer</p>
+                          <p className="text-ink italic">{comments[line.annotation].reviewer}</p>
                         </div>
                       </div>
                       
                       <div className="flex gap-3 ml-6">
-                        <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-700 dark:text-cyan-400 shrink-0">
                           <FaUserAlt size={14} />
                         </div>
                         <div className="space-y-1">
-                          <p className="text-[10px] font-bold text-slate-500 uppercase">Nabasa Amos (Developer)</p>
-                          <p className="text-slate-400">{comments[line.annotation].response}</p>
+                          <p className="text-[10px] font-bold text-muted uppercase">Nabasa Amos (Developer)</p>
+                          <p className="text-muted">{comments[line.annotation].response}</p>
                         </div>
                       </div>
                     </motion.div>
@@ -111,7 +111,7 @@ const CodeReview = () => {
           </div>
         </div>
         
-        <div className="mt-8 text-center text-slate-600">
+        <div className="mt-8 text-center text-muted">
           <p className="text-[10px] uppercase tracking-[0.2em]">Click 'Review' buttons to see engineering trade-offs</p>
         </div>
       </div>

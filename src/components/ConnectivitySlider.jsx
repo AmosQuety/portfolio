@@ -33,14 +33,14 @@ const ConnectivitySlider = ({ connection, setConnection }) => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => setIsMinimized(false)}
-            className="flex items-center gap-2 bg-slate-900/95 backdrop-blur-md border border-slate-700 px-3 py-2 sm:px-4 sm:py-2 rounded-full shadow-2xl hover:border-cyan-500/50 transition-colors"
+            className="flex items-center gap-2 bg-paper/95 backdrop-blur-md border border-line px-3 py-2 sm:px-4 sm:py-2 rounded-full shadow-2xl hover:border-cyan-500/50 transition-colors"
           >
             <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse" />
-            <activeMode.icon className="text-cyan-400 text-xs" />
-            <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase tracking-widest">
+            <activeMode.icon className="text-cyan-700 dark:text-cyan-400 text-xs" />
+            <span className="text-[9px] sm:text-[10px] font-bold text-ink uppercase tracking-widest">
               {activeMode.label}
             </span>
-            <FaChevronUp className="text-[10px] text-slate-500" />
+            <FaChevronUp className="text-[10px] text-muted" />
           </motion.button>
         ) : (
           /* --- EXPANDED RESILIENCE LAB (Responsive) --- */
@@ -50,22 +50,22 @@ const ConnectivitySlider = ({ connection, setConnection }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             /* Adjusted width for mobile (w-64) vs desktop */
-            className="bg-slate-900/98 backdrop-blur-xl border border-slate-700 p-4 rounded-2xl shadow-2xl w-[260px] sm:w-56 overflow-hidden"
+            className="bg-paper/95 backdrop-blur-xl border border-line p-4 rounded-2xl shadow-2xl w-[260px] sm:w-56 overflow-hidden"
           >
             <div className="flex justify-between items-center mb-3">
-              <h4 className="text-[10px] font-bold text-cyan-400 uppercase tracking-widest flex items-center gap-2">
+              <h4 className="text-[10px] font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-widest flex items-center gap-2">
                 <FaFlask className="animate-pulse" />
                 Resilience Lab
               </h4>
               <button 
                 onClick={() => setIsMinimized(true)}
-                className="text-slate-500 hover:text-white p-1"
+                className="text-muted hover:text-ink p-1"
               >
                 <FaChevronDown className="text-xs" />
               </button>
             </div>
             
-            <p className="text-[9px] text-slate-400 mb-4 leading-tight">
+            <p className="text-[9px] text-muted mb-4 leading-tight">
               Test how my code adapts to network constraints.
             </p>
 
@@ -80,8 +80,8 @@ const ConnectivitySlider = ({ connection, setConnection }) => {
                   }}
                   className={`w-full flex items-center gap-3 p-2 rounded-xl border transition-all ${
                     connection === mode.id 
-                      ? 'bg-cyan-500/10 border-cyan-500/50 text-cyan-400' 
-                      : 'bg-slate-800/50 border-transparent text-slate-500'
+                      ? 'bg-cyan-500/10 border-cyan-500/50 text-cyan-700 dark:text-cyan-400' 
+                      : 'bg-surface/50 border-transparent text-muted'
                   }`}
                 >
                   <mode.icon className="text-sm" />
@@ -93,7 +93,7 @@ const ConnectivitySlider = ({ connection, setConnection }) => {
               ))}
             </div>
 
-            <div className="mt-3 pt-3 border-t border-slate-800 flex justify-between items-center text-[9px] text-slate-500">
+            <div className="mt-3 pt-3 border-t border-line flex justify-between items-center text-[9px] text-muted">
                <span>Mode: {connection}</span>
                <span className="text-cyan-800">NABASA-OS v2.6</span>
             </div>

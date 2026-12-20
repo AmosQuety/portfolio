@@ -28,9 +28,9 @@ export const ContactForm = () => {
   };
 
   return (
-    <div className="bg-slate-800/40 backdrop-blur-md p-8 rounded-2xl border border-slate-700/50 shadow-2xl">
-      <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2 uppercase tracking-widest">
-        <FaEnvelope className="text-cyan-400" />
+    <div className="bg-surface/40 backdrop-blur-md p-8 rounded-2xl border border-line/50 shadow-2xl">
+      <h3 className="text-xl font-bold mb-6 text-ink flex items-center gap-2 uppercase tracking-widest">
+        <FaEnvelope className="text-cyan-700 dark:text-cyan-400" />
         Message
       </h3>
 
@@ -43,7 +43,7 @@ export const ContactForm = () => {
         <div>
           <label
             htmlFor="name"
-            className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2"
+            className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2"
           >
             Name
           </label>
@@ -52,7 +52,7 @@ export const ContactForm = () => {
             name="from_name"
             id="name"
             required
-            className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
+            className="w-full bg-paper/50 border border-line rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
             placeholder="John Doe"
           />
         </div>
@@ -60,7 +60,7 @@ export const ContactForm = () => {
         <div>
           <label
             htmlFor="email"
-            className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2"
+            className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2"
           >
             Email
           </label>
@@ -69,7 +69,7 @@ export const ContactForm = () => {
             name="from_email"
             id="email"
             required
-            className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
+            className="w-full bg-paper/50 border border-line rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
             placeholder="name@email.com"
           />
         </div>
@@ -77,7 +77,7 @@ export const ContactForm = () => {
         <div>
           <label
             htmlFor="message"
-            className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2"
+            className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2"
           >
             Message
           </label>
@@ -86,7 +86,7 @@ export const ContactForm = () => {
             name="message"
             rows={4}
             required
-            className="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
+            className="w-full bg-paper/50 border border-line rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
             placeholder="Say whats on your mind ..."
           ></textarea>
         </div>

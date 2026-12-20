@@ -86,10 +86,10 @@ const resolveErrorMessage = (error) => {
 // ---------------------------------------------------------------------------
 const ConnectionBadge = ({ connection }) => {
   const config = {
-    fast: { label: 'Online', color: 'text-emerald-400', dot: 'bg-emerald-400' },
-    slow: { label: '2G', color: 'text-amber-400', dot: 'bg-amber-400' },
-    offline: { label: 'Offline', color: 'text-rose-400', dot: 'bg-rose-400' },
-  }[connection] ?? { label: 'Online', color: 'text-emerald-400', dot: 'bg-emerald-400' };
+    fast: { label: 'Online', color: 'text-emerald-700 dark:text-emerald-400', dot: 'bg-emerald-400' },
+    slow: { label: '2G', color: 'text-amber-800 dark:text-amber-400', dot: 'bg-amber-400' },
+    offline: { label: 'Offline', color: 'text-rose-700 dark:text-rose-400', dot: 'bg-rose-400' },
+  }[connection] ?? { label: 'Online', color: 'text-emerald-700 dark:text-emerald-400', dot: 'bg-emerald-400' };
 
   return (
     <div className={`flex items-center gap-1.5 text-[10px] font-medium ${config.color}`}>
@@ -103,7 +103,7 @@ ConnectionBadge.propTypes = { connection: PropTypes.string };
 
 const TypingIndicator = () => (
   <div className="flex justify-start">
-    <div className="bg-slate-800 border border-slate-700 rounded-2xl rounded-tl-none p-3 flex items-center gap-1.5">
+    <div className="bg-surface border border-line rounded-2xl rounded-tl-none p-3 flex items-center gap-1.5">
       {[0, 150, 300].map((delay) => (
         <span
           key={delay}
@@ -127,7 +127,7 @@ const ChatMessage = ({ message }) => {
       <div
         className={`max-w-[85%] p-3 rounded-2xl text-sm leading-relaxed ${isUser
             ? 'bg-cyan-700 text-white rounded-tr-none shadow-md font-semibold'
-            : 'bg-slate-800 text-slate-200 rounded-tl-none border border-slate-700 shadow-lg'
+            : 'bg-surface text-ink rounded-tl-none border border-line shadow-lg'
           }`}
       >
         {isUser ? (
@@ -327,17 +327,17 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             role="dialog"
             aria-label="Amos' AI Concierge"
-            className={`bg-slate-900/95 backdrop-blur-md border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 ${isMaximized ? 'w-full h-full' : 'w-80 sm:w-96 h-[520px]'
+            className={`bg-paper/95 backdrop-blur-md border border-line rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 ${isMaximized ? 'w-full h-full' : 'w-80 sm:w-96 h-[520px]'
               }`}
           >
             {/* ---- Header ---- */}
-            <div className="bg-slate-800 px-4 py-3 border-b border-slate-700 flex items-center justify-between shrink-0">
+            <div className="bg-surface px-4 py-3 border-b border-line flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center">
-                  <FaRobot className="text-cyan-400 text-sm" />
+                  <FaRobot className="text-cyan-700 dark:text-cyan-400 text-sm" />
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-100 text-sm leading-tight">
+                  <p className="font-semibold text-ink text-sm leading-tight">
                     Amos&rsquo; Concierge
                   </p>
                   <ConnectionBadge connection={connection} />
@@ -348,14 +348,14 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
                 <button
                   onClick={() => setIsMaximized((v) => !v)}
                   aria-label={isMaximized ? 'Restore window' : 'Maximise window'}
-                  className="text-slate-400 hover:text-cyan-400 transition-colors p-1 rounded focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                  className="text-muted hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors p-1 rounded focus:outline-none focus:ring-1 focus:ring-cyan-500"
                 >
                   {isMaximized ? <FaCompressAlt /> : <FaExpandAlt />}
                 </button>
                 <button
                   onClick={handleClose}
                   aria-label="Close concierge"
-                  className="text-slate-400 hover:text-rose-400 transition-colors p-1 rounded focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  className="text-muted hover:text-rose-700 dark:hover:text-rose-400 transition-colors p-1 rounded focus:outline-none focus:ring-1 focus:ring-rose-500"
                 >
                   <FaTimes />
                 </button>
@@ -364,7 +364,7 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
 
             {/* ---- Init error banner ---- */}
             {initError && (
-              <div className="flex items-start gap-2 bg-rose-900/40 border-b border-rose-700/50 px-4 py-2.5 text-rose-300 text-xs">
+              <div className="flex items-start gap-2 bg-rose-900/40 border-b border-rose-700/50 px-4 py-2.5 text-rose-700 dark:text-rose-300 text-xs">
                 <FaExclamationTriangle className="mt-0.5 shrink-0" />
                 <p>{initError}</p>
               </div>
@@ -382,7 +382,7 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
             </div>
 
             {/* ---- Input ---- */}
-            <div className="px-4 py-3 border-t border-slate-700 bg-slate-800/60 shrink-0">
+            <div className="px-4 py-3 border-t border-line bg-surface/60 shrink-0">
               <div className="flex items-center gap-2">
                 <input
                   ref={inputRef}
@@ -420,14 +420,14 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
                     <FaChevronRight />
                   </button>
                   {/* subtle tooltip on hover */}
-                  <div className="absolute bottom-full right-0 mb-2 px-2 py-1 bg-slate-800 text-[9px] text-slate-400 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap border border-slate-700 shadow-lg">
+                  <div className="absolute bottom-full right-0 mb-2 px-2 py-1 bg-surface text-[9px] text-muted rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap border border-line shadow-lg">
                     AI responses may vary in accuracy
                   </div>
                 </div>
               </div>
 
-              <div className="text-center border-t border-slate-700/50 pt-2 mt-2">
-                <p className="text-[8px] text-slate-700 italic tracking-wide">
+              <div className="text-center border-t border-line/50 pt-2 mt-2">
+                <p className="text-[8px] text-muted italic tracking-wide">
                   Responses are AI-generated
                 </p>
               </div>

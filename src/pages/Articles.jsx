@@ -66,53 +66,53 @@ const Articles = ({ connection }) => {
   const getTechIcon = (tech) => {
     switch (tech) {
       case "Python":
-        return <FaPython className="text-yellow-500" />;
+        return <FaPython className="text-yellow-800 dark:text-yellow-500" />;
       case "AST":
-        return <FaCogs className="text-purple-400" />;
+        return <FaCogs className="text-purple-700 dark:text-purple-400" />;
       case "CLI Tooling":
-        return <FaTerminal className="text-blue-400" />;
+        return <FaTerminal className="text-blue-700 dark:text-blue-400" />;
       case "GitHub Actions":
       case "Pre-commit":
-        return <FaCodeBranch className="text-orange-400" />;
+        return <FaCodeBranch className="text-orange-700 dark:text-orange-400" />;
       default:
-        return <FaBookOpen className="text-emerald-400" />;
+        return <FaBookOpen className="text-emerald-700 dark:text-emerald-400" />;
     }
   };
 
   // 1. Resilience Mode Render (High Contrast, minimal footprint, fast loading)
   if (isResilientMode) {
     return (
-      <div className="w-full text-white py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+      <div className="w-full text-ink py-12 px-4 sm:px-6 lg:px-8 border-t border-line">
         <div className="max-w-4xl mx-auto">
-          <div className="border border-white/20 p-6 rounded-lg bg-black">
-            <span className="text-xs uppercase tracking-widest font-bold text-amber-500 block mb-2">
+          <div className="border border-line p-6 rounded-lg bg-black">
+            <span className="text-xs uppercase tracking-widest font-bold text-amber-800 dark:text-amber-500 block mb-2">
               Featured Article · {articleInfo.publication}
             </span>
-            <h2 className="text-2xl font-bold mb-4 font-['Geist'] text-white">
+            <h2 className="text-2xl font-bold mb-4 font-['Geist'] text-ink">
               {articleInfo.title}
             </h2>
-            <p className="text-sm text-slate-300 mb-6 leading-relaxed">
+            <p className="text-sm text-ink mb-6 leading-relaxed">
               {articleInfo.summary}
             </p>
 
             <div className="mb-6">
-              <h3 className="text-xs font-bold text-amber-500 uppercase tracking-wider mb-2">Key Highlights:</h3>
-              <ul className="space-y-1.5 text-xs text-slate-400">
+              <h3 className="text-xs font-bold text-amber-800 dark:text-amber-500 uppercase tracking-wider mb-2">Key Highlights:</h3>
+              <ul className="space-y-1.5 text-xs text-muted">
                 {articleInfo.highlights.map((h, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-amber-500">•</span>
+                    <span className="text-amber-800 dark:text-amber-500">•</span>
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="border-t border-white/10 pt-4 flex flex-wrap gap-4">
+            <div className="border-t border-line pt-4 flex flex-wrap gap-4">
               <a
                 href={articleInfo.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold underline uppercase text-white hover:text-amber-400"
+                className="inline-flex items-center gap-1.5 text-xs font-bold underline uppercase text-ink hover:text-amber-800 dark:hover:text-amber-400"
               >
                 Read on Dev.to <FaExternalLinkAlt size={10} />
               </a>
@@ -120,7 +120,7 @@ const Articles = ({ connection }) => {
                 href={articleInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold underline uppercase text-white hover:text-amber-400"
+                className="inline-flex items-center gap-1.5 text-xs font-bold underline uppercase text-ink hover:text-amber-800 dark:hover:text-amber-400"
               >
                 View PyCodeCommenter GitHub <FaGithub size={12} />
               </a>
@@ -143,11 +143,11 @@ const Articles = ({ connection }) => {
 
   // 2. Main Render (Recruiter & Engineer Mode)
   return (
-    <div className="text-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-900/40 relative">
+    <div className="text-ink py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-paper/40 relative">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col items-center mb-12">
           <div className="h-[3px] w-24 bg-gradient-to-r from-transparent via-pink-500 to-transparent mb-4" />
-          <h2 className="text-3xl sm:text-4xl font-bold text-center text-pink-400 uppercase tracking-widest font-['Geist']">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center text-pink-700 dark:text-pink-400 uppercase tracking-widest font-['Geist']">
             Featured Article
           </h2>
         </div>
@@ -157,7 +157,7 @@ const Articles = ({ connection }) => {
           initial={shouldAnimate ? "hidden" : "visible"}
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="relative bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 md:p-10 shadow-2xl hover:border-pink-500/30 transition-all duration-500 group overflow-hidden"
+          className="relative bg-paper/60 backdrop-blur-xl border border-line/80 rounded-3xl p-6 md:p-10 shadow-2xl hover:border-pink-500/30 transition-all duration-500 group overflow-hidden"
         >
           {/* Glassmorphic Background Accents */}
           <div className="absolute -right-20 -top-20 w-80 h-80 bg-pink-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-pink-500/10 transition-all duration-700" />
@@ -167,52 +167,52 @@ const Articles = ({ connection }) => {
             {/* Left Content Column */}
             <div className="flex-1 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-400 rounded-full text-xs font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-700 dark:text-pink-400 rounded-full text-xs font-bold uppercase tracking-wider">
                   <DevToIcon size={12} /> {articleInfo.publication}
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-full text-xs font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-400 rounded-full text-xs font-bold uppercase tracking-wider">
                   <FaPython size={12} /> Python AST
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-white group-hover:text-pink-300 transition-colors duration-300 font-['Geist']">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-ink group-hover:text-pink-700 dark:group-hover:text-pink-300 transition-colors duration-300 font-['Geist']">
                 <a href={articleInfo.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
                   {articleInfo.title}
                 </a>
               </h3>
 
-              <p className="text-gray-300 text-base md:text-lg leading-relaxed">
+              <p className="text-ink text-base md:text-lg leading-relaxed">
                 {articleInfo.summary}
               </p>
 
               {/* Dynamic highlights or matters based on lens */}
               {isRecruiterMode ? (
                 <div className="p-5 rounded-2xl bg-cyan-500/5 border border-cyan-500/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
-                  <h4 className="flex items-center gap-2 text-sm font-bold text-cyan-400 uppercase tracking-widest mb-3">
+                  <h4 className="flex items-center gap-2 text-sm font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-widest mb-3">
                     <FaLightbulb /> Why It Matters (ROI & Impact)
                   </h4>
-                  <p className="text-sm md:text-base text-gray-300 leading-relaxed italic">
+                  <p className="text-sm md:text-base text-ink leading-relaxed italic">
                     "{articleInfo.whyItMatters}"
                   </p>
-                  <div className="mt-4 pt-3 border-t border-cyan-500/10 grid grid-cols-2 gap-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <div className="mt-4 pt-3 border-t border-cyan-500/10 grid grid-cols-2 gap-4 text-xs font-semibold text-muted uppercase tracking-wider">
                     <div>
-                      <span className="text-cyan-400 block font-bold text-lg">40%+</span>
+                      <span className="text-cyan-700 dark:text-cyan-400 block font-bold text-lg">40%+</span>
                       Saved Doc Overhead
                     </div>
                     <div>
-                      <span className="text-cyan-400 block font-bold text-lg">100%</span>
+                      <span className="text-cyan-700 dark:text-cyan-400 block font-bold text-lg">100%</span>
                       Deterministic Coverage
                     </div>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <h4 className="text-xs font-bold text-pink-400 uppercase tracking-widest">Key Highlights & Core Architecture:</h4>
+                  <h4 className="text-xs font-bold text-pink-700 dark:text-pink-400 uppercase tracking-widest">Key Highlights & Core Architecture:</h4>
                   <ul className="space-y-3">
                     {articleInfo.highlights.map((highlight, index) => (
                       <li key={index} className="flex items-start gap-3">
-                        <FaCheckCircle className="text-pink-400 mt-1 flex-shrink-0" size={14} />
-                        <span className="text-sm text-gray-300">{highlight}</span>
+                        <FaCheckCircle className="text-pink-700 dark:text-pink-400 mt-1 flex-shrink-0" size={14} />
+                        <span className="text-sm text-ink">{highlight}</span>
                       </li>
                     ))}
                   </ul>
@@ -221,12 +221,12 @@ const Articles = ({ connection }) => {
 
               {/* Technologies Badges */}
               <div className="pt-2">
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Technologies Featured:</h4>
+                <h4 className="text-xs font-bold text-muted uppercase tracking-widest mb-3">Technologies Featured:</h4>
                 <div className="flex flex-wrap gap-2">
                   {articleInfo.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-800/60 hover:bg-slate-800 text-slate-300 text-xs rounded-lg transition-colors border border-slate-700/50"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface/60 hover:bg-surface text-ink text-xs rounded-lg transition-colors border border-line/50"
                     >
                       {getTechIcon(tech)}
                       {tech}
@@ -237,31 +237,31 @@ const Articles = ({ connection }) => {
             </div>
 
             {/* Right Action / Visual Column */}
-            <div className="lg:w-[320px] flex-shrink-0 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-800/80 pt-6 lg:pt-0 lg:pl-8">
+            <div className="lg:w-[320px] flex-shrink-0 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-line/80 pt-6 lg:pt-0 lg:pl-8">
               <div className="space-y-4 mb-6">
                 <div className="hidden lg:block aspect-video rounded-xl bg-gradient-to-br from-pink-500/20 to-purple-600/20 border border-pink-500/10 p-4 relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-500">
-                  <div className="absolute inset-0 bg-slate-950/40" />
+                  <div className="absolute inset-0 bg-paper/40" />
                   <div className="relative z-10 flex flex-col justify-between h-full">
-                    <span className="text-[10px] uppercase tracking-widest text-pink-400 font-bold bg-pink-400/10 px-2 py-0.5 rounded w-max">
+                    <span className="text-[10px] uppercase tracking-widest text-pink-700 dark:text-pink-400 font-bold bg-pink-400/10 px-2 py-0.5 rounded w-max">
                       v2.1.0 Feature
                     </span>
-                    <code className="text-xs text-cyan-300 block font-mono">
+                    <code className="text-xs text-cyan-700 dark:text-cyan-300 block font-mono">
                       pycodecommenter --dry-run
                     </code>
-                    <span className="text-[10px] text-slate-400 block font-semibold">
+                    <span className="text-[10px] text-muted block font-semibold">
                       AST-Based Verification Engine
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-muted leading-relaxed">
                     Documentation shouldn't be an afterthought. Read the breakdown of how to enforce verification checks on docstrings.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-slate-800/80">
+              <div className="space-y-3 pt-4 border-t border-line/80">
                 <motion.a
                   whileHover={shouldAnimate ? { scale: 1.02 } : {}}
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -279,7 +279,7 @@ const Articles = ({ connection }) => {
                   href={articleInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm py-3 px-6 rounded-2xl border border-slate-700 transition duration-300"
+                  className="w-full flex items-center justify-center gap-2.5 bg-surface hover:bg-plate text-ink font-bold text-sm py-3 px-6 rounded-2xl border border-line transition duration-300"
                 >
                   <FaGithub size={16} /> Explore on GitHub
                 </motion.a>

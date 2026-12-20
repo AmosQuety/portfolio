@@ -7,7 +7,7 @@ import "./PageNotFound.css";
 const PageNotFound = () => {
   return (
     <motion.div
-      className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center text-center p-4"
+      className="min-h-screen bg-paper text-ink flex flex-col items-center justify-center text-center p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.7, ease: "easeInOut" }}
@@ -44,7 +44,7 @@ const PageNotFound = () => {
       >
         <Link
           to="/"
-          className="inline-flex items-center gap-3 mt-10 px-6 py-3 rounded-lg text-white font-semibold transition-all duration-300
+          className="inline-flex items-center gap-3 mt-10 px-6 py-3 rounded-lg text-ink font-semibold transition-all duration-300
                      bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600
                      hover:shadow-lg hover:shadow-cyan-500/20 transform hover:-translate-y-1"
         >

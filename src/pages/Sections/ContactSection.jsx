@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export const ContactSection = () => (
   <section
     id="contact"
-    className="py-16 md:py-24 bg-slate-900 text-slate-300 border-t border-slate-800"
+    className="py-16 md:py-24 bg-paper text-ink border-t border-line"
   >
     <div className="container mx-auto px-4 max-w-5xl">
       <motion.h2
@@ -13,9 +13,9 @@ export const ContactSection = () => (
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
         viewport={{ once: true }}
-        className="text-3xl sm:text-4xl font-bold mb-12 text-center text-slate-100 uppercase tracking-widest font-['Geist']"
+        className="text-3xl sm:text-4xl font-bold mb-12 text-center text-ink uppercase tracking-widest font-['Geist']"
       >
-        Get In <span className="text-cyan-400">Touch</span>
+        Get In <span className="text-cyan-700 dark:text-cyan-400">Touch</span>
       </motion.h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">

@@ -10,28 +10,28 @@ export const Learning = () => {
       name: "Rust",
       context:
         "Actively learning the ownership model and concurrency patterns by building a small multi-threaded web server from scratch.",
-      colorClass: "text-orange-400",
+      colorClass: "text-orange-700 dark:text-orange-400",
     },
     {
       icon: FaNetworkWired,
       name: "System Design Principles",
       context:
         "Studying common architectural patterns (e.g., Microservices, Event-Driven).",
-      colorClass: "text-yellow-400",
+      colorClass: "text-yellow-800 dark:text-yellow-400",
     },
     {
       icon: SiDocker,
       name: "Docker & Containerization",
       context:
         "Improving my DevOps skills by containerizing personal projects and exploring Docker Compose for scalable environments.",
-      colorClass: "text-blue-400",
+      colorClass: "text-blue-700 dark:text-blue-400",
     },
     {
       icon: FaMobileAlt,
       name: "Offline-first Design",
       context:
         "Exploring service workers and IndexedDB for offline resilience in low-bandwidth apps—ensuring high availability and UX.",
-      colorClass: "text-green-400",
+      colorClass: "text-green-700 dark:text-green-400",
     },
   ];
 
@@ -41,11 +41,11 @@ export const Learning = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="bg-slate-900 p-6 md:p-10 rounded-2xl border border-slate-800 shadow-xl"
+      className="bg-paper p-6 md:p-10 rounded-2xl border border-line shadow-xl"
     >
-      <h3 className="text-2xl md:text-3xl font-bold mb-8 text-slate-100 flex items-center gap-4">
+      <h3 className="text-2xl md:text-3xl font-bold mb-8 text-ink flex items-center gap-4">
         <motion.span
-          className="text-cyan-400"
+          className="text-cyan-700 dark:text-cyan-400"
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
         >
