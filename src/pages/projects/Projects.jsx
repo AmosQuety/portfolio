@@ -82,7 +82,7 @@ function Projects() {
           })}
         </div>
         <p className="sr-only" aria-live="polite">
-          Showing {visibleProjects.length} {activeStack.id === "all" ? "" : activeStack.label} projects
+          Showing {visibleProjects.length} {activeStack.id === "all" ? "" : activeStack.label} {visibleProjects.length === 1 ? "project" : "projects"}
         </p>
 
         <motion.div
