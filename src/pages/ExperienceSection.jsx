@@ -1,4 +1,5 @@
 import { usePortfolio } from "../context/PortfolioContext";
+import { Bullet, SectionHeading, SIGNAL_TAG, TAG } from "../components/editorial";
 
 const ExperienceSection = () => {
   const { activeLens } = usePortfolio();
@@ -70,83 +71,49 @@ const ExperienceSection = () => {
   ];
 
   return (
-    <section
-      id="experience"
-      className="w-full bg-gradient-to-b from-paper to-surface py-12 md:py-20 px-4 sm:px-6 lg:px-8"
-    >
+    <div className="w-full py-12 md:py-20">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-cyan-700 dark:text-cyan-400 mb-4 uppercase tracking-widest font-['Geist']">
-            Experience
-          </h2>
-          <p className="text-lg text-muted max-w-3xl mx-auto">
-            My journey through impactful roles and contributions
-          </p>
-        </div>
+        <SectionHeading
+          title="Experience"
+          index="03"
+          kicker="My journey through impactful roles and contributions"
+        />
 
-        {/* Experiences Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="group relative bg-surface/40 backdrop-blur-md hover:bg-surface/60 border border-line/50 rounded-2xl p-6 md:p-8 overflow-hidden transition-all duration-300 hover:border-cyan-400/30"
-            >
-              {/* Decorative element */}
-              <div className="absolute -right-10 -top-10 w-32 h-32 bg-cyan-500/10 rounded-full group-hover:bg-cyan-500/20 transition-all duration-500"></div>
-
-              <div className="relative z-10">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-                  <h3 className="text-xl md:text-2xl font-bold text-ink">
+        <ol className="border-b border-line">
+          {experiences.map((exp) => {
+            const isCurrent = /present/i.test(exp.period);
+            return (
+              <li
+                key={`${exp.company}-${exp.period}`}
+                className="grid gap-4 border-t border-line py-8 md:grid-cols-12 md:gap-10"
+              >
+                <div className="md:col-span-4">
+                  <p className="text-sm font-semibold text-muted">{exp.period}</p>
+                  <h3 className="mt-2 font-display text-2xl md:text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
                     {exp.role}
                   </h3>
-                  <span className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-700 dark:text-cyan-400 rounded-full text-[10px] font-bold uppercase tracking-widest border border-cyan-500/20">
-                    {exp.period}
-                  </span>
+                  <p className="mt-1 text-lg font-semibold text-ink">{exp.company}</p>
+                  {isCurrent && <span className={`${SIGNAL_TAG} mt-3`}>Current</span>}
                 </div>
 
-                <p className="text-lg text-cyan-700 dark:text-cyan-400 font-bold mb-4">
-                  {exp.company}
-                </p>
-
-                <ul className="space-y-3">
-                  {exp.highlights
-                    .filter(h => {
-                      if (isEngineerMode) return true; 
-                      return true; 
-                    })
-                    .map((highlight, i) => (
-                    <li key={i} className="flex items-start">
-                      <svg
-                        className="w-5 h-5 text-cyan-700 dark:text-cyan-400 mr-2 mt-0.5 flex-shrink-0"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                      <span className="text-ink">
-                        {isEngineerMode ? highlight : highlight.replace(/\(.*\)/, '')}
-                      </span>
-                    </li>
+                <ul className="space-y-3 md:col-span-8 md:pt-7">
+                  {exp.highlights.map((highlight) => (
+                    <Bullet key={highlight}>
+                      {isEngineerMode ? highlight : highlight.replace(/\(.*\)/, "")}
+                    </Bullet>
                   ))}
                 </ul>
-              </div>
-            </div>
-          ))}
-        </div>
+              </li>
+            );
+          })}
+        </ol>
 
-        {/* Skills tag cloud at bottom */}
-        <div className="mt-16 text-center">
-          <h3 className="text-xl font-semibold text-ink mb-6">
-            Technologies I've Worked With
+        {/* Technologies list */}
+        <div className="mt-16">
+          <h3 className="font-display text-xl font-extrabold text-ink mb-5">
+            Technologies I&apos;ve worked with
           </h3>
-          <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
+          <ul className="flex flex-wrap gap-2 max-w-4xl">
             {[
               "Python",
               "React",
@@ -154,6 +121,8 @@ const ExperienceSection = () => {
               "MongoDB",
               "JavaScript",
               "TypeScript",
+              "Java (Quarkus)",
+              ".NET",
               "Flask",
               "Firebase",
               "AWS",
@@ -163,18 +132,15 @@ const ExperienceSection = () => {
               "REST APIs",
               "React Native",
               "Tailwind CSS",
-            ].map((tech, i) => (
-              <span
-                key={i}
-                className="px-4 py-2 bg-surface/80 text-ink rounded-full text-xs font-bold uppercase tracking-widest border border-line/50 hover:bg-cyan-500/20 hover:text-cyan-700 dark:hover:text-cyan-400 hover:border-cyan-500/30 transition-all"
-              >
+            ].map((tech) => (
+              <li key={tech} className={TAG}>
                 {tech}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

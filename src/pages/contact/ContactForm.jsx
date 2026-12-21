@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { FaEnvelope } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
+import { PANEL, PRIMARY_BUTTON } from "../../components/editorial";
 
 export const ContactForm = () => {
   const formRef = useRef(null);
@@ -28,9 +29,9 @@ export const ContactForm = () => {
   };
 
   return (
-    <div className="bg-surface/40 backdrop-blur-md p-8 rounded-2xl border border-line/50 shadow-2xl">
-      <h3 className="text-xl font-bold mb-6 text-ink flex items-center gap-2 uppercase tracking-widest">
-        <FaEnvelope className="text-cyan-700 dark:text-cyan-400" />
+    <div className={`${PANEL} p-6 sm:p-8`}>
+      <h3 className="font-display text-2xl font-extrabold mb-6 text-ink flex items-center gap-3">
+        <FaEnvelope aria-hidden="true" />
         Message
       </h3>
 
@@ -43,7 +44,7 @@ export const ContactForm = () => {
         <div>
           <label
             htmlFor="name"
-            className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2"
+            className="block text-sm font-bold text-ink mb-2"
           >
             Name
           </label>
@@ -52,7 +53,7 @@ export const ContactForm = () => {
             name="from_name"
             id="name"
             required
-            className="w-full bg-paper/50 border border-line rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
+            className="w-full bg-paper border-2 border-line px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
             placeholder="John Doe"
           />
         </div>
@@ -60,7 +61,7 @@ export const ContactForm = () => {
         <div>
           <label
             htmlFor="email"
-            className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2"
+            className="block text-sm font-bold text-ink mb-2"
           >
             Email
           </label>
@@ -69,7 +70,7 @@ export const ContactForm = () => {
             name="from_email"
             id="email"
             required
-            className="w-full bg-paper/50 border border-line rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
+            className="w-full bg-paper border-2 border-line px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
             placeholder="name@email.com"
           />
         </div>
@@ -77,7 +78,7 @@ export const ContactForm = () => {
         <div>
           <label
             htmlFor="message"
-            className="block text-[10px] font-bold text-muted uppercase tracking-widest mb-2"
+            className="block text-sm font-bold text-ink mb-2"
           >
             Message
           </label>
@@ -86,16 +87,16 @@ export const ContactForm = () => {
             name="message"
             rows={4}
             required
-            className="w-full bg-paper/50 border border-line rounded-xl px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
+            className="w-full bg-paper border-2 border-line px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
             placeholder="Say whats on your mind ..."
           ></textarea>
         </div>
 
         <button
           type="submit"
-          className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-cyan-600/20 flex items-center justify-center gap-2 uppercase tracking-widest scale-100 hover:scale-[1.02]"
+          className={`w-full justify-center ${PRIMARY_BUTTON}`}
         >
-          Initiate Send
+          Send message
         </button>
       </form>
     </div>

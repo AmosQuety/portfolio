@@ -7,32 +7,29 @@ import {
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import CopyEmailButton from "../CopyEmailButton";
+import { FOCUS_RING, PANEL } from "../../components/editorial";
 
 const socialLinks = [
   {
-    icon: <FaLinkedin className="text-blue-700 dark:text-blue-400" size={20} />,
+    icon: <FaLinkedin size={20} />,
     name: "LinkedIn",
     url: "https://linkedin.com/in/nabasa-amos",
-    color: "hover:bg-blue-400/10",
   },
   {
-    icon: <FaTwitter className="text-sky-700 dark:text-sky-400" size={20} />,
+    icon: <FaTwitter size={20} />,
     name: "X/Twitter",
     url: "https://x.com/amosnabasa7",
-    color: "hover:bg-sky-400/10",
   },
   {
-    icon: <FaGithub className="text-purple-700 dark:text-purple-400" size={20} />,
+    icon: <FaGithub size={20} />,
     name: "GitHub",
     url: "https://github.com/AmosQuety",
-    color: "hover:bg-purple-400/10",
   },
 
   {
-    icon: <FaWhatsapp className="text-green-700 dark:text-green-400" size={20} />,
+    icon: <FaWhatsapp size={20} />,
     name: "WhatsApp",
     url: "https://wa.me/256703293471",
-    color: "hover:bg-green-400/10",
   },
 ];
 
@@ -52,14 +49,14 @@ export const SocialLinks = () => {
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5, delay: 0.2 }}
       viewport={{ once: true }}
-      className="bg-surface/40 backdrop-blur-md p-8 rounded-2xl border border-line/50 shadow-2xl"
+      className={`${PANEL} p-6 sm:p-8`}
     >
-      <h3 className="text-xl font-bold mb-8 text-ink flex items-center gap-2 uppercase tracking-widest">
-        <FaTerminal className="text-pink-700 dark:text-pink-400" />
+      <h3 className="font-display text-2xl font-extrabold mb-6 text-ink flex items-center gap-3">
+        <FaTerminal aria-hidden="true" />
         Connect with me
       </h3>
 
-      <div className="space-y-4">
+      <div className="border-t border-line">
         {socialLinks.map((link) => (
           <a
             key={link.name}
@@ -67,10 +64,11 @@ export const SocialLinks = () => {
             target={link.url.startsWith("mailto:") ? "_self" : "_blank"}
             rel="noopener noreferrer"
             onClick={(e) => handleEmailClick(e, link.url)}
-            className={`flex items-center gap-4 p-3 rounded-lg transition-all duration-200 ${link.color} border border-line/50`}
+            className={`group flex min-h-[56px] items-center gap-4 border-b border-line px-1 text-ink transition-colors hover:bg-paper ${FOCUS_RING}`}
           >
-            <div className="p-2 rounded-lg bg-plate/50">{link.icon}</div>
-            <span className="font-medium text-ink">{link.name}</span>
+            <span aria-hidden="true">{link.icon}</span>
+            <span className="font-semibold">{link.name}</span>
+            <span aria-hidden="true" className="ml-auto text-muted transition-transform group-hover:translate-x-1">→</span>
           </a>
         ))}
       </div>

@@ -8,6 +8,7 @@ import { usePortfolio } from "../../context/PortfolioContext";
 import { useConnectivity } from "../../context/ConnectivityContext";
 import ArchitectureXRay from "../../components/ArchitectureXRay";
 import { QRCodeSVG } from 'qrcode.react'; 
+import { FOCUS_RING, PANEL, PANEL_HOVER, SMALL_BUTTON, TAG } from "../../components/editorial";
 
 const itemVariants = {
   hidden: { y: 20, opacity: 0 },
@@ -46,23 +47,21 @@ function ProjectCard({ project }) {
     <motion.div
       layout
       transition={isLowDataMode ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 30 }}
-      whileHover={isLowDataMode ? {} : { scale: 1.02 }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`${isLowDataMode ? 'bg-surface' : 'bg-surface/80 backdrop-blur-sm'} p-6 rounded-lg shadow-lg border border-line/50 flex flex-col 
-                 transition-shadow duration-300 ease-in-out hover:shadow-cyan-500/10 hover:border-cyan-400/30 group/card`}
+      className={`${PANEL} ${PANEL_HOVER} p-6 flex flex-col group/card`}
     >
       {/* --- CARD HEADER --- */}
       <div className="flex justify-between items-start mb-4">
         <div className="flex items-center gap-4">
-          <div className="bg-cyan-400/10 p-2.5 rounded-lg">
-            <IconComponent className="text-cyan-700 dark:text-cyan-400" size={24} />
+          <div className="border border-line bg-paper p-2.5">
+            <IconComponent className="text-ink" size={22} />
           </div>
-          <h3 className="text-xl font-semibold text-ink group">
+          <h3 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink group">
             {project.liveLink ? (
-              <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
+              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className={`hover:underline decoration-signal decoration-4 underline-offset-4 ${FOCUS_RING}`}>
                 {project.title}
-                <span className="inline-block transition-transform group-hover:translate-x-1 ml-2 text-cyan-400/50">
+                <span className="inline-block transition-transform group-hover:translate-x-1 ml-2 text-muted">
                   →
                 </span>
               </a>
@@ -76,7 +75,7 @@ function ProjectCard({ project }) {
       {/* --- VISUAL PREVIEW --- */}
       <div className="mb-6 min-h-[180px] overflow-hidden">
         {(project.video && !isLowDataMode && !videoError) ? (
-          <div className={`w-full rounded-xl bg-gradient-to-br from-plate/50 via-surface to-cyan-500/10 border border-line flex items-center justify-center relative overflow-hidden group/visual ${
+          <div className={`w-full bg-plate p-2.5 flex items-center justify-center relative overflow-hidden group/visual ${
             isMobileApp ? 'h-[400px]' : 'aspect-video'
           }`}>
             <video
@@ -87,10 +86,9 @@ function ProjectCard({ project }) {
               loop
               playsInline
               onError={() => setVideoError(true)}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover/visual:scale-105"
+              className="h-full w-full object-cover"
               loading="lazy"
             />
-            <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-cyan-500/10 blur-2xl rounded-full"></div>
           </div>
         ) : activeLens === 'engineer' ? (
           <ArchitectureXRay 
@@ -110,30 +108,28 @@ function ProjectCard({ project }) {
             } : {})}
           />
         ) : (activeLens === 'recruiter' || videoError || isLowDataMode) ? (
-          <div className={`w-full rounded-xl bg-gradient-to-br from-plate/50 via-surface to-cyan-500/10 border border-line flex items-center justify-center relative overflow-hidden group/visual ${
+          <div className={`w-full bg-plate p-2.5 flex items-center justify-center relative overflow-hidden group/visual ${
             isMobileApp ? 'h-[400px]' : 'aspect-video'
           }`}>
             {project.image ? (
               <img 
                 src={project.image} 
                 alt={project.title} 
-                className="h-full w-auto object-contain drop-shadow-2xl transition-transform duration-500 group-hover/visual:scale-105" 
+                className="h-full w-auto object-contain" 
               />
             ) : (
               <>
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(34,211,238,0.1),transparent)] opacity-0 group-hover/visual:opacity-100 transition-opacity duration-700"></div>
-                <div className={`p-4 rounded-full ${isLowDataMode ? 'bg-plate' : 'bg-cyan-400/10'}`}>
-                   <IconComponent className="text-cyan-700 dark:text-cyan-400 opacity-50" size={48} />
+                <div className="p-4 bg-paper border border-line">
+                   <IconComponent className="text-muted" size={48} />
                 </div>
               </>
             )}
-            <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-cyan-500/10 blur-2xl rounded-full"></div>
           </div>
         ) : null}
       </div>
 
       <div className="mb-4">
-        <p className="text-muted text-sm leading-relaxed">
+        <p className="text-ink/80 text-[15px] leading-relaxed">
           {project.description}
         </p>
       </div>
@@ -143,14 +139,14 @@ function ProjectCard({ project }) {
         <div className="mb-4 text-muted">
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
-              <span key={tech} className="bg-plate/60 text-cyan-700 dark:text-cyan-400 px-3 py-1 rounded-full text-xs font-medium">
+              <span key={tech} className={TAG}>
                 {tech}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-4 text-muted relative">
+        <div className="flex flex-wrap items-center justify-end gap-3 text-muted relative">
           
           {/* MOBILE SCAN FEATURE  */}
           {isMobileApp && (
@@ -158,7 +154,9 @@ function ProjectCard({ project }) {
               <button
                 onMouseEnter={() => setShowQR(true)}
                 onMouseLeave={() => setShowQR(false)}
-                className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-400/30 px-3 py-1.5 rounded-lg hover:bg-emerald-400 hover:text-slate-900 transition-all shadow-lg"
+                onFocus={() => setShowQR(true)}
+                onBlur={() => setShowQR(false)}
+                className={SMALL_BUTTON}
               >
                 <FaMobileAlt /> Scan to Install
               </button>
@@ -169,11 +167,11 @@ function ProjectCard({ project }) {
                     initial={{ opacity: 0, y: 10, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                    className="absolute bottom-full mb-4 right-0 p-3 bg-white rounded-xl shadow-[0_0_20px_rgba(0,0,0,0.5)] z-50 flex flex-col items-center"
+                    className="absolute bottom-full mb-4 right-0 p-3 bg-white border-2 border-[#111] z-50 flex flex-col items-center"
                   >
                     <QRCodeSVG value={apkLink} size={140} level="H" includeMargin={true} />
                     <span className="text-[10px] text-slate-900 font-black mt-2 uppercase tracking-tighter">Direct APK Download</span>
-                    <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white rotate-45"></div>
+                    <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white border-r-2 border-b-2 border-[#111] rotate-45"></div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -183,7 +181,7 @@ function ProjectCard({ project }) {
           {project.title.trim().toLowerCase() === "xemora" && (
             <button
               onClick={() => setShowDemo(true)}
-              className="flex items-center gap-2 text-xs font-bold text-cyan-700 dark:text-cyan-400 border border-cyan-400/30 px-3 py-1.5 rounded-lg hover:bg-cyan-400 hover:text-slate-900 transition-all shadow-lg z-20"
+              className={`${SMALL_BUTTON} z-20`}
             >
               <FaUserShield /> Verify Identity (Demo)
             </button>
@@ -192,19 +190,19 @@ function ProjectCard({ project }) {
           {project.title.trim().toLowerCase() === "pycodecommenter" && (
             <button
               onClick={() => setShowSandbox(true)}
-              className="flex items-center gap-2 text-xs font-bold text-green-700 dark:text-green-400 border border-green-400/30 px-3 py-1.5 rounded-lg hover:bg-green-400 hover:text-slate-900 transition-all shadow-lg z-20"
+              className={`${SMALL_BUTTON} z-20`}
             >
               <FaCode /> Try Sandbox
             </button>
           )}
           
           {project.githubLink && (
-            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
+            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code`} className={`grid h-10 w-10 place-items-center hover:text-ink transition-colors ${FOCUS_RING}`}>
               <FaGithub size={20} />
             </a>
           )}
           {project.liveLink && (
-            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors">
+            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} className={`grid h-10 w-10 place-items-center hover:text-ink transition-colors ${FOCUS_RING}`}>
               <FaExternalLinkAlt size={18} />
             </a>
           )}

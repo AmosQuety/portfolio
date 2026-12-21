@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaEnvelope, FaCheck } from "react-icons/fa";
+import { SECONDARY_BUTTON } from "../components/editorial";
 
 const CopyEmailButton = () => {
   const [isCopied, setIsCopied] = useState(false);
@@ -16,25 +17,24 @@ const CopyEmailButton = () => {
   };
 
   return (
-    <div className="text-center mt-12">
+    <div className="mt-10">
       <p className="text-muted mb-3">
         Prefer to use your own email client?
       </p>
       <button
         onClick={handleCopy}
-        className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-surface border border-line
-                   text-slate-300 font-semibold transition-all duration-300
-                   hover:border-cyan-400/50 hover:text-cyan-300"
+        type="button"
+        className={SECONDARY_BUTTON}
       >
         {isCopied ? (
           <>
-            <FaCheck className="text-green-700 dark:text-green-400" />
-            <span>Copied to Clipboard!</span>
+            <FaCheck aria-hidden="true" />
+            <span aria-live="polite">Copied to clipboard</span>
           </>
         ) : (
           <>
             <FaEnvelope />
-            <span>Copy My Email Address</span>
+            <span>Copy my email address</span>
           </>
         )}
       </button>

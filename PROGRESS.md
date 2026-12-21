@@ -1,17 +1,20 @@
 # Progress
 
-Last updated: 2026-12-20 22:25
+Last updated: 2026-12-21 12:00
 
 ## Now
 Portfolio upgrade, step 1 of 4 is built in code and pushed on branch `feat/hero-light-mode` (no PR yet: Amos wants the whole upgrade finished first). Option A "Monograph" is the hero: name as headline over a live rerouting-network canvas, then Xemora, AuthHub and PyCodeCommenter slides. Light mode = Option A; dark mode = the same layout in dark tokens. A sun/moon toggle in the header switches the whole site; first visit follows the device setting, the choice is saved.
 
 ## Next
 1. Amos reviews it locally (`npm run dev`) in both themes. Open the PR only when the full upgrade is done.
-2. Visual-system step: restyle the other sections in Option A's language (Hanken Grotesk, ink + one yellow signal). Today they only have light/dark colours mapped mechanically and keep their old cyan/pink/purple accents.
+2. (Mostly done Dec 21, see below) Visual-system step: restyle the other sections in Option A's language (Hanken Grotesk, ink + one yellow signal). Today they only have light/dark colours mapped mechanically and keep their old cyan/pink/purple accents.
 3. Decide whether the Xemora video goes behind a "Watch demo" button.
 4. Later: projects second in the page order; About and Education merged or shortened; code-split the 205 KB (gzip) JS bundle, which is over the 150 KB budget (it was before this change too).
 
 ## Done recently
+- 2026-12-21: Restyled the sections below the hero in Option A's language (step 2): shared pieces in `src/components/editorial.jsx` (section heading with a rule, flat square panels, ink buttons, dash bullets, yellow only for "Current" and small markers). Done: About, Education, Experience (now a timeline list), Skills, Projects and cards, Featured article, Contact, Currently learning, footer. Header, Coder.jsx, the System Console, the AI concierge and the two project demos keep their own look for now. Builds cleanly.
+- 2026-12-21: Added Java (Quarkus) and .NET to Skills, the technologies list and the AI assistant's profile; same on the CV (Languages line).
+- 2026-12-21: New CV PDF live on main (URA role, Certifications section); Word source kept outside the repo.
 - 2026-12-21: Added the URA Software Engineer role (May 2026 to present) to Experience, a Certifications card with the Tonative African Language Data Curation certificate (Dec 2026) to Education, and named URA in the hero intro line. Not built or checked in a browser.
 - 2026-12-20: Pushed `feat/hero-light-mode` (50912dc lockfile, d0ee08f theme toggle, 6abfd27 hero, c1a0fc7 section colours).
 - 2026-12-20: Hero built in React (`src/components/hero/`), project facts moved to `src/data/projects.js` (shared by hero and grid), theme tokens in `src/index.css` + `tailwind.config.js`, theme state in `PortfolioContext`, no-flash theme script in `index.html`, ~700 colour classes across 27 files mapped to theme tokens (System Console left dark on purpose). Checked in a browser: desktop + phone, both themes, reduced motion, keyboard arrows, canvas pauses off screen.

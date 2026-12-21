@@ -1,22 +1,14 @@
 import { ContactForm } from "../contact/ContactForm";
 import { SocialLinks } from "../contact/SocialLinks";
-import { motion } from "framer-motion";
+import { SectionHeading } from "../../components/editorial";
 
 export const ContactSection = () => (
   <section
     id="contact"
-    className="py-16 md:py-24 bg-paper text-ink border-t border-line"
+    className="mt-20 md:mt-32 py-12 md:py-16 bg-paper text-ink scroll-mt-16"
   >
-    <div className="container mx-auto px-4 max-w-5xl">
-      <motion.h2
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        viewport={{ once: true }}
-        className="text-3xl sm:text-4xl font-bold mb-12 text-center text-ink uppercase tracking-widest font-['Geist']"
-      >
-        Get In <span className="text-cyan-700 dark:text-cyan-400">Touch</span>
-      </motion.h2>
+    <div className="max-w-7xl mx-auto">
+      <SectionHeading title="Get in touch" index="07" />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <ContactForm />

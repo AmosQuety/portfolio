@@ -1,10 +1,14 @@
 import { useEffect } from "react"; // Don't forget useEffect
 import { motion, useAnimation, useReducedMotion } from "framer-motion";
 import { usePortfolio } from "../context/PortfolioContext";
+import { SectionHeading } from "../components/editorial";
+import { SiQuarkus, SiDotnet } from "react-icons/si";
 
 const Skills = () => {
   const { activeLens } = usePortfolio();
   const skills = [
+    { name: "Java (Quarkus)", Icon: SiQuarkus, useCase: "Enterprise Java Backend Services" },
+    { name: ".NET", Icon: SiDotnet, useCase: "Backend APIs and Services" },
     { name: "NodeJS", logo: "nodejs.png", useCase: "Event-driven Microservices & Rapid Backend Scaling" },
     { name: "Mobile App Dev't", logo: "app.png", useCase: "Offline-First Architectures with React Native" },
     { name: "Javascript", logo: "js.png", useCase: "Modern ES6+ Logic & Async Pattern Mastery" },
@@ -65,15 +69,12 @@ const Skills = () => {
   };
 
   return (
-    <section className="relative w-full bg-gradient-to-b from-paper via-paper to-purple-100 dark:via-black dark:to-purple-900 py-16 overflow-x-hidden">
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+    <div className="relative w-full py-12 md:py-16 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto relative z-10">
         {" "}
         {/* Responsive container padding */}
+        <SectionHeading title="Skills" index="04" />
         <div className="flex flex-col items-center">
-          <div className="h-[3px] w-2/3 max-w-md bg-gradient-to-r from-transparent via-purple-600 to-transparent mb-6" />
-          <h2 className="text-purple-700 dark:text-purple-500 text-center text-3xl md:text-4xl font-bold mb-10 py-2 px-4 rounded-md bg-opacity-50 uppercase tracking-widest font-['Geist']">
-            Skills
-          </h2>
 
           {/* Viewport for the scrolling animation. Hover events are attached here. */}
           <button
@@ -111,13 +112,17 @@ const Skills = () => {
                   key={`${skill.name}-${index}`} // More unique key for duplicated items
                   className={`flex-shrink-0 
                              ${activeLens === 'engineer' ? 'w-[180px] h-[220px]' : 'w-[120px] h-[150px] sm:w-[140px] sm:h-[170px] md:w-[150px] md:h-[180px] lg:w-[160px] lg:h-[190px]'} 
-                             rounded-xl p-3 sm:p-4 border border-purple-200 dark:border-purple-700 
-                             shadow-lg bg-gradient-to-br from-paper to-surface dark:from-[#1f1f2e] dark:to-[#2e2e44] 
+                             p-3 sm:p-4 border border-line bg-surface
                              flex flex-col items-center justify-center
-                             transition-all duration-300 ease-in-out
-                             hover:shadow-2xl hover:shadow-purple-500/60 hover:-translate-y-1 sm:hover:-translate-y-2 hover:border-purple-500`}
+                             transition-colors duration-200 hover:border-ink`}
                   // Responsive card sizes and hover effect
                 >
+                  {skill.Icon ? (
+                    <skill.Icon
+                      aria-hidden="true"
+                      className="text-ink mb-2 sm:mb-3 h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16"
+                    />
+                  ) : (
                   <img
                     src={skill.logo} // Make sure these paths are correct (e.g., in /public folder)
                     alt={`${skill.name} logo`}
@@ -128,6 +133,7 @@ const Skills = () => {
                                lg:h-16 lg:w-16        /* Large screens */
                                " // Responsive image sizes
                   />
+                  )}
                   <p
                     className="text-ink text-center font-semibold
                                 text-xs                /* Base text size */
@@ -137,7 +143,7 @@ const Skills = () => {
                     {skill.name}
                   </p>
                   {activeLens === 'engineer' && (
-                    <p className="text-[10px] text-purple-700 dark:text-purple-300 text-center mt-2 leading-tight opacity-90 italic">
+                    <p className="text-[11px] text-muted text-center mt-2 leading-tight">
                       {skill.useCase}
                     </p>
                   )}
@@ -147,7 +153,7 @@ const Skills = () => {
           </button>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

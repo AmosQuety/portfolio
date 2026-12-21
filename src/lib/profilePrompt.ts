@@ -17,6 +17,9 @@ EXPERIENCE:
 - Full Stack Developer Intern, John Vince Engineering (Jun 2024 - Jul 2024)
 - Software Developer Intern, CAMTech Uganda (Sept 2023 - Oct 2023)
 
+LANGUAGES AND FRAMEWORKS (selected):
+- Python, JavaScript, TypeScript, Java (Quarkus), .NET, C++
+
 CERTIFICATIONS:
 - African Language Data Curation (six-week course), Tonative Data Academy, December 2026
 

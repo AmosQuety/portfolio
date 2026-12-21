@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
+import { SectionHeading } from "../../components/editorial";
 
 import { projects } from "../../data/projects";
 
@@ -12,20 +13,9 @@ function Projects() {
   };
 
   return (
-    <section
-      id="projects"
-      className="py-16 md:py-24 bg-paper text-ink"
-    >
-      <div className="container mx-auto px-4">
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          viewport={{ once: true }}
-          className="text-3xl sm:text-4xl font-bold mb-12 text-center text-cyan-700 dark:text-cyan-400 uppercase tracking-widest font-['Geist']"
-        >
-          View Projects
-        </motion.h2>
+    <div className="text-ink">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeading title="Projects" index="05" />
 
         {/* APK Installation Instructions */}
         <motion.div
@@ -33,9 +23,9 @@ function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true }}
-          className="mb-8 p-4 bg-surface/50 rounded-lg border border-cyan-400/20"
+          className="mb-8 p-5 bg-surface border-l-4 border-ink"
         >
-          <h3 className="text-cyan-700 dark:text-cyan-400 font-semibold mb-2">📱 Testing Mobile Apps</h3>
+          <h3 className="font-display font-extrabold text-ink mb-2">Testing the mobile apps</h3>
           <p className="text-sm text-muted">
             To test my Android apps: Click the download link, allow &ldquo;Install from unknown sources&rdquo; when prompted,
             and tap &ldquo;Install anyway&rdquo; if Play Protect warns you. These are safe portfolio demo apps.
@@ -54,7 +44,7 @@ function Projects() {
           ))}
         </motion.div>
       </div>
-    </section>
+    </div>
   );
 }
 
