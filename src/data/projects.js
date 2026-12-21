@@ -1,5 +1,5 @@
 // Single source of project facts for the hero slideshow and the projects grid.
-import { FaLanguage, FaMobileAlt, FaWhatsapp, FaBrain, FaCapsules, FaTv, FaUserShield } from "react-icons/fa";
+import { FaLanguage, FaMobileAlt, FaWhatsapp, FaBrain, FaCapsules, FaTv, FaUserShield, FaJava, FaDiceFive } from "react-icons/fa";
 import { SiPypi } from "react-icons/si";
 import { BsBuilding } from "react-icons/bs";
 
@@ -14,6 +14,8 @@ import pyCodeCommenterImg from "../assets/projects/pycodecommenter.png";
 import pharmaSearchImg from "../assets/projects/pharmasearch.png";
 import serieDownloaderImg from "../assets/projects/seriedownloader.png";
 import authHubImg from "../assets/projects/authub.png";
+import javaCodeCommenterImg from "../assets/projects/javacodecommenter.png";
+import randomRoomImg from "../assets/projects/randomroom.png";
 
 export const projects = [
   {
@@ -57,6 +59,16 @@ export const projects = [
     },
   },
   {
+    title: "Random Room",
+    icon: FaDiceFive,
+    image: randomRoomImg,
+    description:
+      "Live party games for reunions, cell groups and game nights: 19 games, from Trivia to Sketch Guess, played from each person's own phone. The ASP.NET Core server decides every result, so nobody can cheat from their browser.",
+    technologies: [".NET 10", "C#", "ASP.NET Core", "SignalR", "PostgreSQL", "React", "TypeScript"],
+    githubLink: "https://github.com/AmosQuety/Random-Room",
+    liveLink: null,
+  },
+  {
     title: "PharmaSearch",
     icon: FaCapsules,
     image: pharmaSearchImg,
@@ -87,6 +99,16 @@ export const projects = [
     },
   },
 
+  {
+    title: "JavaCodeCommenter",
+    icon: FaJava,
+    image: javaCodeCommenterImg,
+    description:
+      "The Java counterpart of PyCodeCommenter: a command-line tool that generates Javadoc from real method signatures, validates existing Javadoc and reports coverage, with JSON and Markdown output and exit codes for CI.",
+    technologies: ["Java 17", "JavaParser", "picocli", "Maven", "JUnit 5"],
+    githubLink: "https://github.com/AmosQuety/JavaCodeCommenter",
+    liveLink: null,
+  },
   {
     title: "RentalTrack",
     icon: FaMobileAlt,

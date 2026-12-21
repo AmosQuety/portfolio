@@ -19,6 +19,8 @@ module.exports = withMT({
       },
       fontFamily: {
         display: ['"Hanken Grotesk"', "system-ui", "sans-serif"],
+        // Material Tailwind replaces the default font list, which dropped font-mono.
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", '"Liberation Mono"', "monospace"],
       },
     },
   },
