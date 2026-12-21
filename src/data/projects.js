@@ -66,7 +66,7 @@ export const projects = [
       "Live party games for reunions, cell groups and game nights: 19 games, from Trivia to Sketch Guess, played from each person's own phone. The ASP.NET Core server decides every result, so nobody can cheat from their browser.",
     technologies: [".NET 10", "C#", "ASP.NET Core", "SignalR", "PostgreSQL", "React", "TypeScript"],
     githubLink: "https://github.com/AmosQuety/Random-Room",
-    liveLink: null,
+    liveLink: "https://random-room.onrender.com/",
   },
   {
     title: "PharmaSearch",
