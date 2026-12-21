@@ -43,7 +43,10 @@ export const SystemConsole = () => {
   }, [history]);
 
   const executeCommand = (cmd) => {
-    const args = cmd.toLowerCase().trim().split(' ');
+    const trimmed = cmd.trim();
+    if (!trimmed) return;
+    // Accept "/help" as well as "help", since visitors try both.
+    const args = trimmed.toLowerCase().replace(/^\/+/, '').split(/\s+/);
     const baseCmd = args[0];
     let output = '';
 
@@ -62,7 +65,7 @@ export const SystemConsole = () => {
         setIsConsoleOpen(false);
         return;
       case 'version':
-        output = 'NABASA-OS v2.6.0-stable. Architecture: React 19 + Gemini 3.';
+        output = 'NABASA-OS v2.6.0-stable. Built with React 18, Vite and Tailwind CSS; the AI assistant runs on the Gemini API.';
         break;
       case 'amos':
         output = 'Nabasa Amos: Software Engineer. Focus: Resilient AI & Constraint-First Engineering.';
@@ -90,7 +93,7 @@ export const SystemConsole = () => {
         output = `Command not found: ${baseCmd}. Type "help" for assistance.`;
     }
 
-    setHistory(prev => [...prev, `> ${cmd}`, output]);
+    setHistory(prev => [...prev, `> ${trimmed}`, output]);
   };
 
   const handleSend = (e) => {
