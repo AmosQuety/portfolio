@@ -15,7 +15,7 @@ import pharmaSearchImg from "../assets/projects/pharmasearch.png";
 import serieDownloaderImg from "../assets/projects/seriedownloader.png";
 import authHubImg from "../assets/projects/authub.png";
 import javaCodeCommenterImg from "../assets/projects/javacodecommenter.png";
-import randomRoomImg from "../assets/projects/randomroom.png";
+import playgroundImg from "../assets/projects/theplayground.png";
 
 export const projects = [
   {
@@ -59,9 +59,9 @@ export const projects = [
     },
   },
   {
-    title: "Random Room",
+    title: "The Playground",
     icon: FaDiceFive,
-    image: randomRoomImg,
+    image: playgroundImg,
     description:
       "Live party games for reunions, cell groups and game nights: 19 games, from Trivia to Sketch Guess, played from each person's own phone. The ASP.NET Core server decides every result, so nobody can cheat from their browser.",
     technologies: [".NET 10", "C#", "ASP.NET Core", "SignalR", "PostgreSQL", "React", "TypeScript"],

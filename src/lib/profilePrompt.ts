@@ -28,7 +28,7 @@ SELECTED PROJECTS:
 - **AuthHub** —  a secure, developer-first identity platform providing multi-tenant OAuth 2.0 and OpenID Connect infrastructure with JWT sessions, MFA, and a self-service management portal.
 - **PyCodeCommenter** — Python AST-based docstring generator published on PyPI
 - **JavaCodeCommenter** — the Java counterpart of PyCodeCommenter: a Java 17 CLI that generates, validates and reports Javadoc coverage
-- **Random Room** — live party games app (19 games) with an ASP.NET Core (.NET 10) and SignalR backend, PostgreSQL and a React frontend
+- **The Playground** — live party games app (19 games) with an ASP.NET Core (.NET 10) and SignalR backend, PostgreSQL and a React frontend
 - **RefugeLink** — WhatsApp AI chatbot for refugee assistance
 - **RentalTrack** — offline-first React Native property management app
 - **PharmaSearch** — B2B pharmaceutical availability and verification platform

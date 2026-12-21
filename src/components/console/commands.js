@@ -39,6 +39,7 @@ const findProject = (name) => {
   return (
     projects.find((p) => slugOf(p.title) === key) ||
     projects.find((p) => slugOf(p.title).startsWith(key)) ||
+    projects.find((p) => slugOf(p.title).includes(key)) ||
     null
   );
 };
