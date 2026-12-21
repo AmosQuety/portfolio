@@ -1,4 +1,5 @@
-import { Bullet, FOCUS_RING, PANEL, PANEL_HOVER, SectionHeading, TAG } from "../components/editorial";
+import { Link } from "react-router-dom";
+import { Bullet, FOCUS_RING, PANEL, PANEL_HOVER, SectionHeading, SIGNAL_TAG, TAG } from "../components/editorial";
 
 function Education() {
   const education = [
@@ -101,6 +102,26 @@ function Education() {
               </div>
             </a>
           ))}
+
+          <Link
+            to="/work/rukiga-yoruba-dataset"
+            className={`group flex flex-col justify-between ${PANEL} ${PANEL_HOVER} p-6 md:p-8 ${FOCUS_RING}`}
+          >
+            <div>
+              <span className={SIGNAL_TAG}>Capstone project</span>
+              <h4 className="mt-5 font-display text-3xl font-extrabold leading-[0.95] tracking-[-0.02em] text-ink">
+                Rukiga and Yoruba Short Text and Proverbs
+              </h4>
+              <p className="mt-4 text-ink/80 leading-relaxed">
+                78 original entries in two under-represented African languages, each with an English translation,
+                reviewed by a fluent speaker and published on Hugging Face. Built with Jesulewami Kupoluyi for this
+                course.
+              </p>
+            </div>
+            <p className="mt-6 font-bold text-ink underline underline-offset-4 decoration-2 group-hover:decoration-signal">
+              Read the case study <span aria-hidden="true">→</span>
+            </p>
+          </Link>
         </div>
       </div>
     </div>

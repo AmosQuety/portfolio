@@ -5,9 +5,8 @@ import Education from "./Education";
 import Projects from "./projects/Projects";
 import Articles from "./Articles";
 import Header from "../components/Header";
-import GeminiConcierge from "../components/GeminiConcierge";
 import ConnectivitySlider from "../components/ConnectivitySlider";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { ContactSection } from "./Sections/ContactSection";
 import { Learning } from "./CurrentlyLearning/Learning";
@@ -15,6 +14,8 @@ import { usePortfolio } from "../context/PortfolioContext";
 import CodeReview from "./Sections/CodeReview";
 import TransparencyFooter from "../components/TransparencyFooter";
 import HeroSlideshow from "../components/hero/HeroSlideshow";
+
+const GeminiConcierge = lazy(() => import("../components/GeminiConcierge"));
 
 
 const PageSection = ({ id, children, className = "", scrollMarginClass }) => {
@@ -56,6 +57,13 @@ const Home = () => {
   const isResilientMode = activeLens === 'resilient';
   const isEngineerMode = activeLens === 'engineer';
 
+  // Coming back from a case study page (/#projects) should land on that section.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+  }, []);
+
   return (
     <div className="bg-paper text-ink min-h-screen">
       <Header navItems={navItems} siteTitle={SITE_TITLE} />
@@ -89,7 +97,9 @@ const Home = () => {
 
         {/* Simulator moved to bottom-left */}
         <ConnectivitySlider connection={connection} setConnection={setConnection} />
-        <GeminiConcierge connection={connection} />
+        <Suspense fallback={null}>
+          <GeminiConcierge connection={connection} />
+        </Suspense>
 
         <TransparencyFooter siteTitle={SITE_TITLE} />
       </main>

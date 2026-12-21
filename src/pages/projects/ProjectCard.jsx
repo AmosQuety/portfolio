@@ -1,14 +1,15 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt, FaCode, FaUserShield, FaMobileAlt } from "react-icons/fa"; 
+import { FaGithub, FaExternalLinkAlt, FaCode, FaUserShield, FaMobileAlt, FaPlay } from "react-icons/fa";
 import PropTypes from "prop-types";
-import { useState, useRef } from "react";
-import PrismIdentityLab from "./PrismIdentityLab"; 
-import PyCodeCommenterSandbox from "./PyCodeCommenterSandbox";
+import { useState, useRef, lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
+const PrismIdentityLab = lazy(() => import("./PrismIdentityLab"));
+const PyCodeCommenterSandbox = lazy(() => import("./PyCodeCommenterSandbox"));
+const QRCodeSVG = lazy(() => import("qrcode.react").then((module) => ({ default: module.QRCodeSVG })));
 import { usePortfolio } from "../../context/PortfolioContext";
 import { useConnectivity } from "../../context/ConnectivityContext";
 import ArchitectureXRay from "../../components/ArchitectureXRay";
-import { QRCodeSVG } from 'qrcode.react'; 
-import { FOCUS_RING, PANEL, PANEL_HOVER, SMALL_BUTTON, TAG } from "../../components/editorial";
+import { FOCUS_RING, PANEL, PANEL_HOVER, PRIMARY_BUTTON, SMALL_BUTTON, TAG } from "../../components/editorial";
 
 const itemVariants = {
   hidden: { y: 20, opacity: 0 },
@@ -24,6 +25,9 @@ function ProjectCard({ project }) {
   const [showQR, setShowQR] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [showSandbox, setShowSandbox] = useState(false);
+  // The demo video only downloads once the visitor asks for it.
+  const [isVideoRequested, setIsVideoRequested] = useState(false);
+  const canPlayVideo = Boolean(project.video) && !isLowDataMode && !videoError;
 
   const handleMouseEnter = () => {
     if (videoRef.current && !isLowDataMode) {
@@ -74,7 +78,7 @@ function ProjectCard({ project }) {
 
       {/* --- VISUAL PREVIEW --- */}
       <div className="mb-6 min-h-[180px] overflow-hidden">
-        {(project.video && !isLowDataMode && !videoError) ? (
+        {(canPlayVideo && isVideoRequested) ? (
           <div className={`w-full bg-plate p-2.5 flex items-center justify-center relative overflow-hidden group/visual ${
             isMobileApp ? 'h-[400px]' : 'aspect-video'
           }`}>
@@ -82,12 +86,13 @@ function ProjectCard({ project }) {
               ref={videoRef}
               src={project.video}
               autoPlay
+              controls
               muted
               loop
               playsInline
               onError={() => setVideoError(true)}
               className="h-full w-full object-cover"
-              loading="lazy"
+              preload="none"
             />
           </div>
         ) : activeLens === 'engineer' ? (
@@ -107,7 +112,7 @@ function ProjectCard({ project }) {
               scores: { speed: 85, security: 80, cost: 95 }
             } : {})}
           />
-        ) : (activeLens === 'recruiter' || videoError || isLowDataMode) ? (
+        ) : (activeLens === 'recruiter' || videoError || isLowDataMode || canPlayVideo) ? (
           <div className={`w-full bg-plate p-2.5 flex items-center justify-center relative overflow-hidden group/visual ${
             isMobileApp ? 'h-[400px]' : 'aspect-video'
           }`}>
@@ -123,6 +128,15 @@ function ProjectCard({ project }) {
                    <IconComponent className="text-muted" size={48} />
                 </div>
               </>
+            )}
+            {canPlayVideo && (
+              <button
+                type="button"
+                onClick={() => setIsVideoRequested(true)}
+                className={`absolute bottom-5 left-5 ${PRIMARY_BUTTON}`}
+              >
+                <FaPlay aria-hidden="true" size={12} /> Watch demo
+              </button>
             )}
           </div>
         ) : null}
@@ -169,13 +183,21 @@ function ProjectCard({ project }) {
                     exit={{ opacity: 0, y: 10, scale: 0.9 }}
                     className="absolute bottom-full mb-4 right-0 p-3 bg-white border-2 border-[#111] z-50 flex flex-col items-center"
                   >
-                    <QRCodeSVG value={apkLink} size={140} level="H" includeMargin={true} />
+                    <Suspense fallback={<div className="h-[140px] w-[140px]" />}>
+                      <QRCodeSVG value={apkLink} size={140} level="H" includeMargin={true} />
+                    </Suspense>
                     <span className="text-[10px] text-slate-900 font-black mt-2 uppercase tracking-tighter">Direct APK Download</span>
                     <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white border-r-2 border-b-2 border-[#111] rotate-45"></div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
+          )}
+
+          {project.caseStudy && (
+            <Link to={`/work/${project.caseStudy}`} className={`${SMALL_BUTTON} mr-auto`}>
+              Read case study <span aria-hidden="true">→</span>
+            </Link>
           )}
 
           {project.title.trim().toLowerCase() === "xemora" && (
@@ -211,10 +233,14 @@ function ProjectCard({ project }) {
 
       <AnimatePresence>
         {showDemo && (
-          <PrismIdentityLab onClose={() => setShowDemo(false)} />
+          <Suspense fallback={null}>
+            <PrismIdentityLab onClose={() => setShowDemo(false)} />
+          </Suspense>
         )}
         {showSandbox && (
-          <PyCodeCommenterSandbox onClose={() => setShowSandbox(false)} />
+          <Suspense fallback={null}>
+            <PyCodeCommenterSandbox onClose={() => setShowSandbox(false)} />
+          </Suspense>
         )}
       </AnimatePresence>
     </motion.div>

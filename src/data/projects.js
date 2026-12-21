@@ -26,6 +26,7 @@ export const projects = [
     technologies: ["React", "GraphQL", "Python", "FastAPI", "Gemini API", "DeepFace", "Supabase"],
     githubLink: "https://github.com/AmosQuety/Super-AI-App",
     liveLink: "http://prism-vision.vercel.app",
+    caseStudy: "xemora",
     // Present on the three projects featured in the hero slideshow, in slide order.
     hero: {
       order: 1,
@@ -45,6 +46,7 @@ export const projects = [
     technologies: ["TypeScript", "React", "Vite", "Tailwind CSS", "Node.js", "PostgreSQL", "Redis"],
     githubLink: "https://github.com/AmosQuety/AuthHub",
     liveLink: "https://auth-hubb.vercel.app",
+    caseStudy: "authhub",
     hero: {
       order: 2,
       kind: "Identity provider",
@@ -74,6 +76,7 @@ export const projects = [
     technologies: ["Python", "AST", "PyPI"],
     githubLink: "https://github.com/AmosQuety/PyCodeCommenter",
     liveLink: "https://pypi.org/project/pycodecommenter/",
+    caseStudy: "pycodecommenter",
     hero: {
       order: 3,
       kind: "Open-source Python package",
