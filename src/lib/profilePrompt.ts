@@ -11,10 +11,14 @@ EDUCATION:
 - B.Sc. Software Engineering — Mbarara University of Science and Technology (MUST), 2021-2025 (Completed)
 
 EXPERIENCE:
+- Software Engineer, Uganda Revenue Authority (URA), Information Technology and Innovations department (May 2026 - Present)
 - Independent Software Engineer, Freelance & Open Source (Sept 2025 - Present)
 - Site Verification & Reporting Engineer, Hammer Uganda (Jul 2025 - Sept 2025)
 - Full Stack Developer Intern, John Vince Engineering (Jun 2024 - Jul 2024)
 - Software Developer Intern, CAMTech Uganda (Sept 2023 - Oct 2023)
+
+CERTIFICATIONS:
+- African Language Data Curation (six-week course), Tonative Data Academy, December 2026
 
 SELECTED PROJECTS:
 - **Xemora** (aka Prism AI) — biometric SaaS with computer vision and RAG capabilities
