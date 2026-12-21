@@ -22,12 +22,13 @@ const AppContent = () => {
       ${isOffline ? 'crt-flicker' : ''}
       min-h-screen bg-slate-900 overflow-x-hidden
     `}>
-      <Suspense fallback={null}>
-        <SystemConsole />
-      </Suspense>
       {isOffline && <div className="slow-scanline" />}
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ToastContainer position="top-center" />
+        {/* Inside the router so console commands can open case study pages. */}
+        <Suspense fallback={null}>
+          <SystemConsole />
+        </Suspense>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route

@@ -236,13 +236,14 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
     setIsMaximized(false);
   }, []);
 
-  const handleSend = useCallback(async () => {
-    const trimmed = input.trim();
+  // textOverride lets the System Console's "ask" command send a question directly.
+  const handleSend = useCallback(async (textOverride) => {
+    const trimmed = (typeof textOverride === 'string' ? textOverride : input).trim();
     if (!trimmed || isLoading) return;
 
     const userMessage = { role: 'user', text: trimmed };
     setMessages((prev) => [...prev, userMessage]);
-    setInput('');
+    if (typeof textOverride !== 'string') setInput('');
     setIsLoading(true);
 
     const delay = CONNECTION_DELAYS[connection] ?? 0;
@@ -279,6 +280,21 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
       setIsLoading(false);
     }
   }, [input, isLoading, messages, connection, activeLens, sessionId]);
+
+  // The console's "ask" command dispatches this event; open the chat and send the question.
+  const sendRef = useRef(handleSend);
+  sendRef.current = handleSend;
+  useEffect(() => {
+    const onAsk = (event) => {
+      const question = event.detail?.question;
+      if (typeof question !== 'string' || !question.trim()) return;
+      event.detail.handled = true;
+      setIsOpen(true);
+      sendRef.current(question);
+    };
+    window.addEventListener('concierge:ask', onAsk);
+    return () => window.removeEventListener('concierge:ask', onAsk);
+  }, []);
 
   const handleKeyDown = useCallback(
     (e) => {

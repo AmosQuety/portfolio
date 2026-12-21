@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-21 12:20
+Last updated: 2026-12-21 12:40
 
 ## Now
 Portfolio upgrade, step 1 of 4 is built in code and pushed on branch `feat/hero-light-mode` (no PR yet: Amos wants the whole upgrade finished first). Option A "Monograph" is the hero: name as headline over a live rerouting-network canvas, then Xemora, AuthHub and PyCodeCommenter slides. Light mode = Option A; dark mode = the same layout in dark tokens. A sun/moon toggle in the header switches the whole site; first visit follows the device setting, the choice is saved.
@@ -12,6 +12,7 @@ Portfolio upgrade, step 1 of 4 is built in code and pushed on branch `feat/hero-
 4. Later: projects second in the page order; About and Education merged or shortened; code-split the 205 KB (gzip) JS bundle, which is over the 150 KB budget (it was before this change too).
 
 ## Done recently
+- 2026-12-21: System Console upgrade (src/components/console/commands.js): whoami, projects and open <name> (case study, else the project's link), skills by stack, contact links, cv download, theme light/dark, ask <question> (sends to the AI assistant via a concierge:ask window event; only on the home page), arrow-key history and Tab completion, /help style slashes. Console sits inside the router now. Console fixed for light mode (Material Tailwind has no slate-* colours, so it uses fixed hex colours). Every command tested in a headless DOM run.
 - 2026-12-21: Case study pages at /work/<slug> (src/data/caseStudies.js, src/pages/caseStudy/CaseStudyPage.jsx) for the Rukiga and Yoruba dataset (card beside the certificate), Xemora, AuthHub and PyCodeCommenter; "Read case study" on those project cards. public/_redirects sends deep links to the app. Stack filter (All, Java, .NET, Python, React, with counts) above the projects; Java and .NET have no listed projects yet. Xemora video now loads only on "Watch demo". Code split: AI concierge, System Console, case studies, both project demos and the QR code load on demand; first-load JS is about 146 KB gzip (budget 150 KB, was 204 KB). No details of URA work go on the site beyond the job title, dates and the one existing line (Amos's call).
 - 2026-12-21: Restyled the sections below the hero in Option A's language (step 2): shared pieces in `src/components/editorial.jsx` (section heading with a rule, flat square panels, ink buttons, dash bullets, yellow only for "Current" and small markers). Done: About, Education, Experience (now a timeline list), Skills, Projects and cards, Featured article, Contact, Currently learning, footer. Header, Coder.jsx, the System Console, the AI concierge and the two project demos keep their own look for now. Builds cleanly.
 - 2026-12-21: Added Java (Quarkus) and .NET to Skills, the technologies list and the AI assistant's profile; same on the CV (Languages line).

@@ -1,18 +1,29 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTerminal, FaChevronRight, FaExpand, FaCompress, FaMinus, FaTimes } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 import { usePortfolio } from '../context/PortfolioContext';
+import { completeInput, runCommand } from './console/commands';
+
+const INTRO_LINES = [
+  { type: 'out', text: 'NABASA-OS [Version 2.6.0]' },
+  { type: 'out', text: '(c) 2026 Nabasa Amos. All rights reserved.' },
+  { type: 'out', text: '\u00a0' },
+  { type: 'out', text: 'Type "help" for available commands, or "whoami" to start.' },
+];
 
 export const SystemConsole = () => {
-  const { isConsoleOpen, setIsConsoleOpen, activeLens, setActiveLens, toggleHighContrast } = usePortfolio();
+  const {
+    isConsoleOpen, setIsConsoleOpen, activeLens, setActiveLens,
+    isHighContrast, toggleHighContrast, theme, toggleTheme,
+  } = usePortfolio();
+  const navigate = useNavigate();
   const [isMaximized, setIsMaximized] = useState(false);
   const [input, setInput] = useState('');
-  const [history, setHistory] = useState([
-    'NABASA-OS [Version 2.6.0]',
-    '(c) 2026 Nabasa Amos. All rights reserved.',
-    '',
-    'Type "help" for available commands.'
-  ]);
+  const [history, setHistory] = useState(INTRO_LINES);
+  // Commands typed so far, newest last, for the up and down arrows.
+  const [pastCommands, setPastCommands] = useState([]);
+  const [recallIndex, setRecallIndex] = useState(null);
   const inputRef = useRef(null);
   const scrollRef = useRef(null);
 
@@ -45,62 +56,102 @@ export const SystemConsole = () => {
   const executeCommand = (cmd) => {
     const trimmed = cmd.trim();
     if (!trimmed) return;
-    // Accept "/help" as well as "help", since visitors try both.
-    const args = trimmed.toLowerCase().replace(/^\/+/, '').split(/\s+/);
-    const baseCmd = args[0];
-    let output = '';
+    setPastCommands(prev => [...prev, trimmed].slice(-50));
+    setRecallIndex(null);
 
-    switch (baseCmd) {
-      case 'help':
-      case 'ls':
-      case 'list':
-      case 'dir':
-      case '?':
-        output = 'Available commands: help (or ls), clear, lens [recruiter|engineer|resilient], contrast, amos, version, fullscreen, exit';
-        break;
-      case 'clear':
-        setHistory([]);
-        return;
-      case 'exit':
-        setIsConsoleOpen(false);
-        return;
-      case 'version':
-        output = 'NABASA-OS v2.6.0-stable. Built with React 18, Vite and Tailwind CSS; the AI assistant runs on the Gemini API.';
-        break;
-      case 'amos':
-        output = 'Nabasa Amos: Software Engineer. Focus: Resilient AI & Constraint-First Engineering.';
-        break;
-      case 'lens':
-        if (['recruiter', 'engineer', 'resilient'].includes(args[1])) {
-          setActiveLens(args[1]);
-          output = `Viewing perspective shifted to: ${args[1]}`;
-        } else {
-          output = 'Usage: lens [recruiter|engineer|resilient]';
-        }
-        break;
-      case 'contrast':
-        toggleHighContrast();
-        output = 'High contrast mode toggled.';
-        break;
-      case 'matrix':
-        output = 'Wake up, Neo... The Matrix has you.';
-        break;
-      case 'fullscreen':
-        setIsMaximized(!isMaximized);
-        output = isMaximized ? 'Window mode activated.' : 'Full-screen mode activated.';
-        break;
-      default:
-        output = `Command not found: ${baseCmd}. Type "help" for assistance.`;
+    let cleared = false;
+    const lines = runCommand(trimmed, {
+      activeLens, setActiveLens, isHighContrast, toggleHighContrast,
+      theme, toggleTheme, isMaximized, setIsMaximized,
+      close: () => setIsConsoleOpen(false),
+      clear: () => { cleared = true; },
+      navigate,
+      openUrl: (href) => window.open(href, '_blank', 'noopener,noreferrer'),
+      download: (href, filename) => {
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      },
+      // The AI assistant listens for this event; it marks the event handled when it is on the page.
+      ask: (question) => {
+        const event = new CustomEvent('concierge:ask', { detail: { question, handled: false } });
+        window.dispatchEvent(event);
+        return event.detail.handled;
+      },
+    });
+
+    if (cleared) {
+      setHistory([]);
+      return;
     }
-
-    setHistory(prev => [...prev, `> ${trimmed}`, output]);
+    setHistory(prev => [...prev, { type: 'cmd', text: trimmed }, ...lines]);
   };
 
-  const handleSend = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       executeCommand(input);
       setInput('');
+      return;
     }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      if (pastCommands.length === 0) return;
+      e.preventDefault();
+      const last = pastCommands.length - 1;
+      let next;
+      if (e.key === 'ArrowUp') next = recallIndex === null ? last : Math.max(0, recallIndex - 1);
+      else next = recallIndex === null ? null : recallIndex + 1 > last ? null : recallIndex + 1;
+      setRecallIndex(next);
+      setInput(next === null ? '' : pastCommands[next]);
+      return;
+    }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const { value, matches } = completeInput(input);
+      setInput(value);
+      if (matches.length > 1) {
+        setHistory(prev => [...prev, { type: 'out', text: matches.join('   ') }]);
+      }
+    }
+  };
+
+  const renderLine = (line, i) => {
+    const size = 'text-[11px] sm:text-[12px] md:text-[13px] leading-relaxed';
+    if (line.type === 'cmd') {
+      return <div key={i} className={`${size} text-cyan-400 font-bold`}>{`> ${line.text}`}</div>;
+    }
+    if (line.type === 'card') {
+      return (
+        <pre key={i} className={`${size} my-1 whitespace-pre-wrap border-l-2 border-cyan-400 pl-3 text-[#e6edf3]`}>
+          {line.lines.join('\n')}
+        </pre>
+      );
+    }
+    if (line.type === 'links') {
+      return (
+        <ul key={i} className={`${size} space-y-1`}>
+          {line.items.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                target={item.href.startsWith('mailto:') ? '_self' : '_blank'}
+                rel="noopener noreferrer"
+                className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      );
+    }
+    return (
+      <div key={i} className={`${size} whitespace-pre-wrap text-[#c9d1d9]`}>
+        {line.text}
+      </div>
+    );
   };
 
   return (
@@ -154,11 +205,7 @@ export const SystemConsole = () => {
             ref={scrollRef} 
             className="flex-1 overflow-y-auto text-[#e6edf3] p-6 space-y-2 scrollbar-hide"
           >
-            {history.map((line, i) => (
-              <div key={i} className={`text-[10px] sm:text-[12px] md:text-[13px] leading-relaxed ${line.startsWith('>') ? 'text-cyan-400 font-bold' : 'text-[#c9d1d9]'}`}>
-                {line}
-              </div>
-            ))}
+            {history.map(renderLine)}
           </div>
 
           {/* Input Area */}
@@ -170,7 +217,7 @@ export const SystemConsole = () => {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleSend}
+                onKeyDown={handleKeyDown}
                 aria-label="Console command"
                 className="bg-transparent border-none outline-none text-[#e6edf3] caret-cyan-400 text-xs sm:text-sm w-full font-mono placeholder:text-[#6e7681]"
                 placeholder="system_prompt > _"
