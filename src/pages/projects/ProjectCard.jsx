@@ -186,7 +186,7 @@ function ProjectCard({ project }) {
                     <Suspense fallback={<div className="h-[140px] w-[140px]" />}>
                       <QRCodeSVG value={apkLink} size={140} level="H" includeMargin={true} />
                     </Suspense>
-                    <span className="text-[10px] text-slate-900 font-black mt-2 uppercase tracking-tighter">Direct APK Download</span>
+                    <span className="text-[10px] text-[#111] font-black mt-2 uppercase tracking-tighter">Direct APK Download</span>
                     <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white border-r-2 border-b-2 border-[#111] rotate-45"></div>
                   </motion.div>
                 )}

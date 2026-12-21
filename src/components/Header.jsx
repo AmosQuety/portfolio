@@ -422,7 +422,7 @@ const Header = ({ navItems, siteTitle }) => {
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-900 px-6 py-2.5 rounded-full shadow-2xl flex items-center gap-3 z-[200] font-bold border-2 border-line/20"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-amber-500 text-[#111] px-6 py-2.5 rounded-full shadow-2xl flex items-center gap-3 z-[200] font-bold border-2 border-line/20"
           >
             <FaWifi className="animate-pulse" />
             <span className="text-sm tracking-tight">Offline Mode: Some features may be limited</span>

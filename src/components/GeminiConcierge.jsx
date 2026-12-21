@@ -138,8 +138,8 @@ const ChatMessage = ({ message }) => {
               prose prose-invert prose-sm max-w-none
               prose-strong:text-cyan-400 prose-strong:font-semibold
               prose-p:leading-relaxed prose-p:my-1
-              prose-li:text-slate-300 prose-ul:my-1 prose-ol:my-1
-              prose-headings:text-slate-100
+              prose-li:text-ink prose-ul:my-1 prose-ol:my-1
+              prose-headings:text-ink
             "
           >
             <ReactMarkdown>{message.text}</ReactMarkdown>
@@ -398,8 +398,8 @@ const GeminiConcierge = ({ connection = 'fast' } = {}) => {
                   disabled={isLoading || !!initError}
                   aria-label="Message input"
                   className="
-                    flex-1 bg-black border border-slate-700 rounded-xl px-4 py-2.5
-                    text-sm text-slate-100 placeholder-slate-500
+                    flex-1 bg-paper border border-line rounded-xl px-4 py-2.5
+                    text-sm text-ink placeholder:text-muted
                     focus:outline-none focus:ring-1 focus:ring-cyan-500
                     disabled:opacity-50 disabled:cursor-not-allowed
                     transition-colors duration-150

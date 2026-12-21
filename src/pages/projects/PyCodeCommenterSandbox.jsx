@@ -177,7 +177,7 @@ const PyCodeCommenterSandbox = ({ onClose }) => {
               <button 
                 onClick={runAnalysis}
                 disabled={isProcessing}
-                className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-[10px] font-black px-4 py-1.5 rounded-full transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(34,211,238,0.2)]"
+                className="bg-cyan-500 hover:bg-cyan-400 text-[#111] text-[10px] font-black px-4 py-1.5 rounded-full transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(34,211,238,0.2)]"
               >
                 {isProcessing ? 'Processing...' : <><FaPlay size={8} /> Run Analysis</>}
               </button>
