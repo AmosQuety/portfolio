@@ -6,6 +6,14 @@ const ExperienceSection = () => {
   
   const experiences = [
     {
+      role: "Software Engineer",
+      company: "Uganda Revenue Authority (URA)",
+      period: "May 2026 - Present",
+      highlights: [
+        "Backend and enterprise Java development in the Information Technology and Innovations (ITI) department.",
+      ],
+    },
+    {
       role: "Independent Software Engineer",
       company: "Freelance & Open Source", // Professional way to say "Gigs & Personal Projects"
       period: "Sept 2025 - Present",

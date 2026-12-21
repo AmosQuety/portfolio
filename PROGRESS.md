@@ -12,6 +12,7 @@ Portfolio upgrade, step 1 of 4 is built in code and pushed on branch `feat/hero-
 4. Later: projects second in the page order; About and Education merged or shortened; code-split the 205 KB (gzip) JS bundle, which is over the 150 KB budget (it was before this change too).
 
 ## Done recently
+- 2026-12-21: Added the URA Software Engineer role (May 2026 to present) to Experience, a Certifications card with the Tonative African Language Data Curation certificate (Dec 2026) to Education, and named URA in the hero intro line. Not built or checked in a browser.
 - 2026-12-20: Pushed `feat/hero-light-mode` (50912dc lockfile, d0ee08f theme toggle, 6abfd27 hero, c1a0fc7 section colours).
 - 2026-12-20: Hero built in React (`src/components/hero/`), project facts moved to `src/data/projects.js` (shared by hero and grid), theme tokens in `src/index.css` + `tailwind.config.js`, theme state in `PortfolioContext`, no-flash theme script in `index.html`, ~700 colour classes across 27 files mapped to theme tokens (System Console left dark on purpose). Checked in a browser: desktop + phone, both themes, reduced motion, keyboard arrows, canvas pauses off screen.
 - 2026-12-20: Amos picked Option A and asked for a light/dark switch across the whole site.

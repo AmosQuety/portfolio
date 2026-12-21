@@ -28,7 +28,7 @@ export const IntroSlide = ({ isActive, showRecruiterFacts, resumeHref }) => (
       Amos
     </h1>
     <p className="mt-6 max-w-[34rem] text-lg md:text-xl leading-relaxed text-ink">
-      Software engineer in Uganda. I build software that keeps working on slow networks, cheap phones and bad days.
+      Software engineer at the Uganda Revenue Authority. I build software that keeps working on slow networks, cheap phones and bad days.
     </p>
     {showRecruiterFacts && (
       <p className="mt-4 text-sm font-medium text-muted">

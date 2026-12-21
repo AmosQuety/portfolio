@@ -13,6 +13,16 @@ function Education() {
     },
   ];
 
+  const certifications = [
+    {
+      title: "African Language Data Curation",
+      issuer: "Tonative Data Academy",
+      date: "December 2026",
+      note: "Six-week course",
+      image: "/certificates/tonative-african-language-data-curation.png",
+    },
+  ];
+
   return (
     <section
       id="education"
@@ -83,6 +93,38 @@ function Education() {
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+
+        <h3 className="text-2xl sm:text-3xl font-bold mt-16 mb-8 text-center text-light-green-800 dark:text-light-green-500 uppercase tracking-widest font-['Geist']">
+          Certifications
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {certifications.map((cert) => (
+            <a
+              key={cert.title}
+              href={cert.image}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block bg-surface/70 hover:bg-surface/90 rounded-2xl shadow-xl border-l-4 border-light-green-500 overflow-hidden transition-all duration-300 hover:shadow-2xl"
+            >
+              <img
+                src={cert.image}
+                alt={`${cert.title} certificate from ${cert.issuer}`}
+                loading="lazy"
+                className="w-full aspect-[2000/1414] object-cover"
+              />
+              <div className="p-6">
+                <h4 className="text-xl font-bold text-ink">{cert.title}</h4>
+                <p className="text-light-green-800 dark:text-light-green-400 font-medium">
+                  {cert.issuer}
+                </p>
+                <p className="text-sm text-muted mt-1">
+                  {cert.note} · {cert.date}
+                </p>
+              </div>
+            </a>
           ))}
         </div>
       </div>
