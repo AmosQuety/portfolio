@@ -14,6 +14,9 @@ import pyCodeCommenterImg from "../assets/projects/pycodecommenter.png";
 import pharmaSearchImg from "../assets/projects/pharmasearch.png";
 import serieDownloaderImg from "../assets/projects/seriedownloader.png";
 import authHubImg from "../assets/projects/authub.png";
+// Card versions: the same screenshots in a light browser frame, so the dark app screens sit well on the light theme.
+import xemoraCardImg from "../assets/projects/xemora_card.png";
+import authHubCardImg from "../assets/projects/authhub_card.png";
 import javaCodeCommenterImg from "../assets/projects/javacodecommenter.png";
 import playgroundImg from "../assets/projects/theplayground.png";
 
@@ -22,6 +25,7 @@ export const projects = [
     title: "Xemora",
     icon: FaBrain,
     image: xemoraImg,
+    cardImage: xemoraCardImg,
     video: xemoraVideo,
     description:
       "Production-grade biometric SaaS combining Computer Vision & GenAI. Features Face ID login, liveness detection, and RAG document analysis using a microservices architecture (Node.js + Python).",
@@ -43,6 +47,7 @@ export const projects = [
     title: "AuthHub",
     icon: FaUserShield,
     image: authHubImg,
+    cardImage: authHubCardImg,
     description:
       "Developer-first identity platform for OAuth 2.0 and OpenID Connect with multi-tenant support, JWT sessions, MFA, and a self-service developer portal for secure authentication infrastructure.",
     technologies: ["TypeScript", "React", "Vite", "Tailwind CSS", "Node.js", "PostgreSQL", "Redis"],

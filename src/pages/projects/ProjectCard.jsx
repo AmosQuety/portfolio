@@ -118,7 +118,7 @@ function ProjectCard({ project }) {
           }`}>
             {project.image ? (
               <img 
-                src={project.image} 
+                src={project.cardImage || project.image} 
                 alt={project.title} 
                 className="h-full w-auto object-contain" 
               />
