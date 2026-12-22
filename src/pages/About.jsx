@@ -62,7 +62,7 @@ const About = () => {
                   </div>
 
                   <p>
-                    Now, I’m looking to join a team where I can master high-level engineering while keeping this "people-first" mindset. My long-term goal is to build tech that creates thousands of jobs and helps communities that the rest of the world often overlooks.
+                    Today I work as a software engineer, and I keep building my own projects on the side with the same "people-first" mindset. My long-term goal is to build tech that creates thousands of jobs and helps communities that the rest of the world often overlooks.
                   </p>
                 </div>
               ) : (
