@@ -8,7 +8,7 @@ export const ContactSection = () => (
     className="mt-20 md:mt-32 py-12 md:py-16 bg-paper text-ink scroll-mt-16"
   >
     <div className="max-w-7xl mx-auto">
-      <SectionHeading title="Get in touch" index="07" />
+      <SectionHeading title="Get in touch" index="06" />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <ContactForm />

@@ -145,7 +145,7 @@ const Articles = ({ connection }) => {
   return (
     <div className="text-ink py-12 md:py-16 relative">
       <div className="max-w-7xl mx-auto">
-        <SectionHeading title="Featured article" index="06" />
+        <SectionHeading title="Featured article" index="05" />
 
         <motion.div
           variants={cardVariants}

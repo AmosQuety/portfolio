@@ -2,6 +2,7 @@ import { useState } from "react";
 import { usePortfolio } from "../context/PortfolioContext";
 import { motion } from "framer-motion";
 import { SectionHeading, SECONDARY_BUTTON } from "../components/editorial";
+import Education from "./Education";
 
 const About = () => {
   const { activeLens } = usePortfolio();
@@ -84,6 +85,11 @@ const About = () => {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Education and certifications live here now, so the page has one "about me" section. */}
+        <div id="education" className="mt-16 md:mt-20 scroll-mt-16">
+          <Education embedded />
         </div>
       </div>
     </div>

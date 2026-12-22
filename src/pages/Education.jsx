@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import PropTypes from "prop-types";
 import { Bullet, FOCUS_RING, PANEL, PANEL_HOVER, SectionHeading, SIGNAL_TAG, TAG } from "../components/editorial";
 
-function Education() {
+// Rendered inside the "Who I am" section (About), so it uses a subheading, not a full section heading.
+function Education({ embedded = false }) {
   const education = [
     {
       institution: "Mbarara University of Science and Technology",
@@ -27,9 +29,15 @@ function Education() {
   ];
 
   return (
-    <div className="py-12 md:py-16 lg:py-20">
+    <div className={embedded ? "" : "py-12 md:py-16 lg:py-20"}>
       <div className="max-w-7xl mx-auto">
-        <SectionHeading title="Education" index="02" />
+        {embedded ? (
+          <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-ink mb-6">
+            Education
+          </h3>
+        ) : (
+          <SectionHeading title="Education" />
+        )}
 
         <div className="space-y-8 md:space-y-10">
           {education.map((edu) => (
@@ -127,5 +135,9 @@ function Education() {
     </div>
   );
 }
+
+Education.propTypes = {
+  embedded: PropTypes.bool,
+};
 
 export default Education;

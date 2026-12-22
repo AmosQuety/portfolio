@@ -37,7 +37,7 @@ function Projects() {
   return (
     <div className="text-ink">
       <div className="max-w-7xl mx-auto">
-        <SectionHeading title="Projects" index="05" />
+        <SectionHeading title="Projects" index="02" />
 
         {/* APK Installation Instructions */}
         <motion.div

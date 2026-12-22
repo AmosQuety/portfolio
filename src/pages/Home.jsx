@@ -1,7 +1,6 @@
 import About from "./About";
 import ExperienceSection from "./ExperienceSection";
 import Skills from "./Skills";
-import Education from "./Education";
 import Projects from "./projects/Projects";
 import Articles from "./Articles";
 import Header from "../components/Header";
@@ -35,10 +34,9 @@ PageSection.propTypes = {
 
 const sections = [
   { id: "about", navText: "ABOUT", Component: About, wrapperClassName: "mt-20 md:mt-32" },
-  { id: "education", navText: "EDUCATION", Component: Education, wrapperClassName: "mt-20 md:mt-32" },
+  { id: "projects", navText: "PROJECTS", Component: Projects, wrapperClassName: "mt-20 md:mt-32 py-20" },
   { id: "experience", navText: "EXPERIENCE", Component: ExperienceSection, wrapperClassName: "mt-20 md:mt-32" },
   { id: "skills", navText: "SKILLS", Component: Skills, wrapperClassName: "mt-20 md:mt-32" },
-  { id: "projects", navText: "PROJECTS", Component: Projects, wrapperClassName: "mt-20 md:mt-32 py-20" },
   { id: "articles", navText: "ARTICLES", Component: Articles, wrapperClassName: "mt-20 md:mt-32" },
 ];
 
