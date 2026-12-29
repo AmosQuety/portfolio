@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-22 16:50
+Last updated: 2026-12-29 14:30
 
 ## Now
 Portfolio upgrade, step 1 of 4 is built in code and pushed on branch `feat/hero-light-mode` (no PR yet: Amos wants the whole upgrade finished first). Option A "Monograph" is the hero: name as headline over a live rerouting-network canvas, then Xemora, AuthHub and PyCodeCommenter slides. Light mode = Option A; dark mode = the same layout in dark tokens. A sun/moon toggle in the header switches the whole site; first visit follows the device setting, the choice is saved.
@@ -12,6 +12,7 @@ Portfolio upgrade, step 1 of 4 is built in code and pushed on branch `feat/hero-
 4. Later: projects second in the page order; About and Education merged or shortened; code-split the 205 KB (gzip) JS bundle, which is over the 150 KB budget (it was before this change too).
 
 ## Done recently
+- 2026-12-29: On branch `feat/new-relic-certifications` (not live yet): Certifications now show the New Relic Verified Foundation certificate (verify link), and an APM Practitioner track panel with the APM Foundations and Full-Stack Observability Practices badges (verify links), above the Tonative card. Same three added to the AI assistant profile, the console `whoami`, and the CV PDF in public/ (Word source kept outside the repo). Not built: dependencies were not installed in this session.
 - 2026-12-22: On branch `feat/page-order-and-about` (not live yet): Projects moved up to second place (after Who I am); Education and Certifications merged into the Who I am section (old #education links still land there); section numbers renumbered 01 to 06; unused `src/pages/Coder.jsx` deleted. Intro line kept as it is (Amos's call).
 - 2026-12-21: System Console upgrade (src/components/console/commands.js): whoami, projects and open <name> (case study, else the project's link), skills by stack, contact links, cv download, theme light/dark, ask <question> (sends to the AI assistant via a concierge:ask window event; only on the home page), arrow-key history and Tab completion, /help style slashes. Console sits inside the router now. Console fixed for light mode (Material Tailwind has no slate-* colours, so it uses fixed hex colours). Every command tested in a headless DOM run.
 - 2026-12-21: Case study pages at /work/<slug> (src/data/caseStudies.js, src/pages/caseStudy/CaseStudyPage.jsx) for the Rukiga and Yoruba dataset (card beside the certificate), Xemora, AuthHub and PyCodeCommenter; "Read case study" on those project cards. public/_redirects sends deep links to the app. Stack filter (All, Java, .NET, Python, React, with counts) above the projects; Java and .NET have no listed projects yet. Xemora video now loads only on "Watch demo". Code split: AI concierge, System Console, case studies, both project demos and the QR code load on demand; first-load JS is about 146 KB gzip (budget 150 KB, was 204 KB). No details of URA work go on the site beyond the job title, dates and the one existing line (Amos's call).
