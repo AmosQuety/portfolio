@@ -6,7 +6,7 @@ import Education from "./Education";
 
 const About = () => {
   const { activeLens } = usePortfolio();
-  const profileImageUrl = "/image2.jpg";
+  const profileImageUrl = "/about-headshot.jpg";
   const [isExpanded, setIsExpanded] = useState(false);
 
   const isResilientMode = activeLens === 'resilient';
@@ -24,6 +24,8 @@ const About = () => {
               <img
                 src={profileImageUrl}
                 alt="Nabasa Amos(Amos Quety)"
+                width="1050"
+                height="1400"
                 className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-500"
               />
             </div>
