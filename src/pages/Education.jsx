@@ -31,6 +31,16 @@ function Education({ embedded = false }) {
       linkLabel: "Verify credential",
     },
     {
+      title: "New Relic Verified APM Practitioner",
+      issuer: "New Relic",
+      date: "December 2026",
+      note: "Six exams",
+      image: "/certificates/new-relic-verified-apm-practitioner.png",
+      aspect: "aspect-[842/595]",
+      href: "https://credentials.newrelic.com/118d09f3-acb0-4447-b69b-cb93d8f32ecf",
+      linkLabel: "Verify credential",
+    },
+    {
       title: "African Language Data Curation",
       issuer: "Tonative Data Academy",
       date: "December 2026",
@@ -42,22 +52,22 @@ function Education({ embedded = false }) {
     },
   ];
 
-  // Badge-only micro-exams from the New Relic APM Practitioner track, shown together in one panel.
+  // The six exams behind the APM Practitioner credential. href only where a verify page is known.
   const apmBadges = [
     {
       title: "APM Foundations",
-      level: "Observability Associate",
-      date: "December 2026",
       image: "/certificates/new-relic-apm-foundations-badge.png",
       href: "https://credentials.newrelic.com/1b1c1058-3e33-420b-af93-3694cb8d59b3",
     },
     {
       title: "Full-Stack Observability Practices",
-      level: "Observability Associate",
-      date: "December 2026",
       image: "/certificates/new-relic-fso-practices-badge.png",
       href: "https://www.credential.net/bbfde3f8-64c0-463f-a097-d250aee9b21a",
     },
+    { title: "Managing Agent Data", image: "/certificates/new-relic-managing-agent-data-badge.png" },
+    { title: "Visualizing Insights", image: "/certificates/new-relic-visualizing-insights-badge.png" },
+    { title: "AI Monitoring for APM", image: "/certificates/new-relic-ai-monitoring-badge.png" },
+    { title: "eBPF APM Basics", image: "/certificates/new-relic-ebpf-apm-basics-badge.png" },
   ];
 
   const renderCert = (cert) => (
@@ -145,44 +155,56 @@ function Education({ embedded = false }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {renderCert(certifications[0])}
 
-          <div className={`flex flex-col ${PANEL} p-6 md:p-8`}>
-            <h4 className="font-display text-xl font-extrabold text-ink">New Relic APM Practitioner track</h4>
-            <p className="font-semibold text-muted mb-6">Verified badges · New Relic</p>
-            <ul className="flex-1 flex flex-col justify-center gap-6">
-              {apmBadges.map((badge) => (
-                <li key={badge.title}>
-                  <a
-                    href={badge.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group flex items-center gap-5 ${FOCUS_RING}`}
-                  >
+          {renderCert(certifications[1])}
+
+          <div className={`${PANEL} p-6 md:p-8 md:col-span-2`}>
+            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
+              <h4 className="font-display text-xl font-extrabold text-ink">The six exams behind APM Practitioner</h4>
+              <p className="font-semibold text-muted">Observability Associate badges · December 2026</p>
+            </div>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+              {apmBadges.map((badge) => {
+                const body = (
+                  <>
                     <img
                       src={badge.image}
-                      alt={`New Relic Verified ${badge.title} badge, ${badge.level}`}
+                      alt={`New Relic Verified ${badge.title} badge, Observability Associate`}
                       loading="lazy"
                       width="400"
                       height="400"
-                      className="w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 object-contain"
+                      className="mx-auto w-24 h-24 object-contain"
                     />
-                    <span>
-                      <span className="block font-display text-lg font-extrabold text-ink leading-tight">
-                        {badge.title}
-                      </span>
-                      <span className="block text-sm text-muted mt-1">
-                        {badge.level} · {badge.date}
-                      </span>
-                      <span className="block mt-3 text-sm font-bold text-ink underline underline-offset-4 decoration-2 group-hover:decoration-signal">
-                        Verify credential
-                      </span>
+                    <span className="mt-3 block text-center text-sm font-bold text-ink leading-tight">
+                      {badge.title}
                     </span>
-                  </a>
-                </li>
-              ))}
+                    {badge.href && (
+                      <span className="mt-1 block text-center text-xs font-bold text-ink underline underline-offset-4 decoration-2 group-hover:decoration-signal">
+                        Verify
+                      </span>
+                    )}
+                  </>
+                );
+                return (
+                  <li key={badge.title}>
+                    {badge.href ? (
+                      <a
+                        href={badge.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`group block ${FOCUS_RING}`}
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      body
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
-          {renderCert(certifications[1])}
+          {renderCert(certifications[2])}
 
           <Link
             to="/work/rukiga-yoruba-dataset"
