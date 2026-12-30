@@ -52,7 +52,7 @@ function Education({ embedded = false }) {
     },
   ];
 
-  // The six exams behind the APM Practitioner credential. href only where a verify page is known.
+  // The six exams behind the APM Practitioner credential, each with its verify page.
   const apmBadges = [
     {
       title: "APM Foundations",
@@ -64,10 +64,26 @@ function Education({ embedded = false }) {
       image: "/certificates/new-relic-fso-practices-badge.png",
       href: "https://www.credential.net/bbfde3f8-64c0-463f-a097-d250aee9b21a",
     },
-    { title: "Managing Agent Data", image: "/certificates/new-relic-managing-agent-data-badge.png" },
-    { title: "Visualizing Insights", image: "/certificates/new-relic-visualizing-insights-badge.png" },
-    { title: "AI Monitoring for APM", image: "/certificates/new-relic-ai-monitoring-badge.png" },
-    { title: "eBPF APM Basics", image: "/certificates/new-relic-ebpf-apm-basics-badge.png" },
+    {
+      title: "Managing Agent Data",
+      image: "/certificates/new-relic-managing-agent-data-badge.png",
+      href: "https://www.credential.net/d38a1cfb-8a15-479d-bcc6-a45c1f4b65ce",
+    },
+    {
+      title: "Visualizing Insights",
+      image: "/certificates/new-relic-visualizing-insights-badge.png",
+      href: "https://www.credential.net/bd96f0c9-b240-4575-bff4-2f20e67d6c4b",
+    },
+    {
+      title: "AI Monitoring for APM",
+      image: "/certificates/new-relic-ai-monitoring-badge.png",
+      href: "https://www.credential.net/e07962ad-f4cb-41d2-ac55-67fda91836f8",
+    },
+    {
+      title: "eBPF APM Basics",
+      image: "/certificates/new-relic-ebpf-apm-basics-badge.png",
+      href: "https://www.credential.net/0b107003-fb10-4bfb-8134-a4019168ed8a",
+    },
   ];
 
   const renderCert = (cert) => (
