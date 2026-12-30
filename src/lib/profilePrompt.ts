@@ -22,8 +22,7 @@ LANGUAGES AND FRAMEWORKS (selected):
 
 CERTIFICATIONS:
 - New Relic Verified Foundation, New Relic, December 2026 (valid until December 2028)
-- New Relic APM Foundations (Observability Associate), New Relic APM Practitioner track, December 2026
-- New Relic Full-Stack Observability Practices (Observability Associate), New Relic APM Practitioner track, December 2026
+- New Relic Verified APM Practitioner, New Relic, December 2026 (six exams: APM Foundations, Full-Stack Observability Practices, Managing Agent Data, Visualizing Insights, AI Monitoring for APM, eBPF APM Basics)
 - African Language Data Curation (six-week course), Tonative Data Academy, December 2026
 
 SELECTED PROJECTS:
